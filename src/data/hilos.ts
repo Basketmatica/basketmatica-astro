@@ -67,4 +67,6 @@ export const threads: Thread[] = [
   { fecha: 'Septiembre 2026', tema: '🧠', tipo: 'concepto', titulo: 'Ritmo y victorias: correr no explica ganar',                         url: 'https://x.com/basketmatica/status/2095406509786329470' },
   { fecha: 'Septiembre 2026', tema: '🧠', tipo: 'caso',     titulo: 'Valencia Basket 25/26: los 4 Factores del campeón',               url: 'https://x.com/basketmatica/status/2097943208030560256' },
   { fecha: 'Noviembre 2026',  tema: '🏀', tipo: 'concepto', titulo: 'Offensive Load: lo que el USG% no ve',                                 url: 'https://x.com/basketmatica/status/2117949325255102509' },
+  { fecha: 'Noviembre 2026',  tema: '🧠', tipo: 'concepto', titulo: 'Ritmo NBA vs FIBA: la NBA es más rápida, pero menos de lo que parece', url: 'https://x.com/basketmatica/status/2120486693794935291' },
+  { fecha: 'Noviembre 2026',  tema: '💻', tipo: 'concepto', titulo: 'Intervalo de confianza: qué significa de verdad el 95%',               url: 'https://x.com/basketmatica/status/2123023963014287439' },
 ];
