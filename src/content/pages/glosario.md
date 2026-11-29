@@ -152,7 +152,7 @@ $$
 
 #### Defensive Rating (DefRtg)
 
-**Definición:** Mide la cantidad de puntos permitidos cada 100 posesiones. En un equipo se calcula con todos sus partidos; en un jugador, con las posesiones del equipo mientras él está en pista.
+**Definición:** Mide la cantidad de puntos permitidos cada 100 posesiones. En un equipo se calcula con todos sus partidos; en un jugador, con las posesiones del equipo mientras él está en pista (es el DefRtg *de pista*, el que muestra, por ejemplo, NBA.com). No hay que confundirlo con el DRtg individual de Dean Oliver, el que publica Basketball Reference, que estima los puntos que permite el propio jugador a partir de su rebote defensivo, robos, tapones y faltas, y que parte del DefRtg de su equipo.
 
 **Fórmula:** ([Explicación de por qué se pondera a 100 posesiones](https://x.com/basketmatica/status/1869867724874129710))
 
@@ -160,9 +160,9 @@ $$
 \mathrm{DefRtg} = 100 \times \frac{\PTS_{riv}}{\POS_{riv}}
 $$
 
-**Es útil para:** Comprender la eficacia de un equipo (o de un jugador o alineación, mientras están en pista) para evitar que sus oponentes anoten, lo que la hace valiosa a la hora de analizar los enfrentamientos defensivos y la defensa general del equipo. Además, al medirse cada 100 posesiones, es ideal para comparar con otros equipos o jugadores.
+**Es útil para:** Medir la defensa de un equipo o de un quinteto. Con una muestra suficiente es la referencia básica para saber cuánto anota el rival, y al medirse cada 100 posesiones permite comparar equipos con ritmos distintos; junto con el OffRtg, da el NetRtg. En un jugador hay que leerlo con cuidado: recoge la defensa de los cinco que están en pista, la calidad de los rivales y el acierto del rival en el triple, que el defensor apenas controla, y con pocas posesiones oscila mucho. Por eso conviene compararlo con el DefRtg de su equipo y no con el de la liga, y mirar con quién juega y cuántas posesiones acumula. El DRtg de Oliver tampoco resuelve el problema: premia al que rebotea, roba o tapona y no ve la defensa sin balón. Para estimar el impacto defensivo individual encajan mejor el RAPM defensivo, el DBPM o, en la defensa del tiro, el DFG%.
 
-[**Ampliación/Aplicación**](https://x.com/basketmatica/status/1848769588194091220)
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2125567837389332892)
 
 #### Defensive Rebound Percentage (DRB%)
 

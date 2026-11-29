@@ -69,4 +69,5 @@ export const threads: Thread[] = [
   { fecha: 'Noviembre 2026',  tema: '🏀', tipo: 'concepto', titulo: 'Offensive Load: lo que el USG% no ve',                                 url: 'https://x.com/basketmatica/status/2117949325255102509' },
   { fecha: 'Noviembre 2026',  tema: '🧠', tipo: 'concepto', titulo: 'Ritmo NBA vs FIBA: la NBA es más rápida, pero menos de lo que parece', url: 'https://x.com/basketmatica/status/2120486693794935291' },
   { fecha: 'Noviembre 2026',  tema: '💻', tipo: 'concepto', titulo: 'Intervalo de confianza: qué significa de verdad el 95%',               url: 'https://x.com/basketmatica/status/2123023963014287439' },
+  { fecha: 'Noviembre 2026',  tema: '🛡️', tipo: 'concepto', titulo: 'DRtg: cómo leer el rating defensivo de un jugador',                    url: 'https://x.com/basketmatica/status/2125567837389332892' },
 ];
