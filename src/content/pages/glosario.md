@@ -444,6 +444,22 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1828039350086463563)
 
+#### Regularized Adjusted Plus-Minus (RAPM)
+
+**Definición:** Versión regularizada del Adjusted Plus-Minus. Estima el impacto de cada jugador en el margen del equipo por cada 100 posesiones con una regresión sobre los tramos de partido con los mismos diez jugadores en pista (*stints*), y añade una penalización *ridge* que acerca los efectos a cero salvo que los datos los justifiquen. Esa penalización estabiliza el resultado cuando los jugadores comparten pista casi siempre. Se puede separar en RAPM ofensivo y defensivo.
+
+**Fórmula:**
+
+$$
+\hat{\beta} = \underset{\beta}{\arg\min} \; \sum_{s} w_s \left( y_s - X_s \beta \right)^2 + \lambda \lVert \beta \rVert^2
+$$
+
+donde $y_s$ son los puntos por 100 posesiones de cada *stint*, $X_s$ marca quién está en pista, $w_s$ son las posesiones y $\lambda$ fija la fuerza de la penalización.
+
+**Es útil para:** Valorar a un jugador descontando el efecto de sus compañeros y de sus rivales. A diferencia del Plus-Minus bruto, sirve para comparar jugadores que juegan en contextos muy distintos, siempre que se lea con su intervalo de incertidumbre.
+
+[**Ampliación/Aplicación**](/2026/11/30/rapm-acb/)
+
 #### Shot Making Efficiency
 
 **Definición:** Métrica desarrollada por BBall Index que mide el rendimiento en el tiro de un jugador en comparación con lo esperado. Calcula un eFG% esperado basado en la dificultad del tiro, considerando factores como localización, tipo de tiro y nivel de contestación, y lo compara con el eFG% real.
