@@ -33,6 +33,9 @@ export default defineConfig({
     '/generador-reportes-nba/': '/herramientas/generador-reportes-nba/',
     '/2025/06/20/generador-de-reportes-de-la-nba/': '/herramientas/generador-reportes-nba/',
     '/2024/09/08/glosario-de-basketball-analytics/': '/glosario/',
+    // URL propia y estable para la suscripción (perfil de X, firmas, hilos). Debe coincidir con
+    // NEWSLETTER_URL de src/consts.ts; si cambia de plataforma, se cambia solo aquí.
+    '/newsletter/': 'https://basketmatica.beehiiv.com',
   },
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
