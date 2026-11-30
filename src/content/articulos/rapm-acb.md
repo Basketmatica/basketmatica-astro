@@ -1,7 +1,7 @@
 ---
 title: "RAPM de la ACB: el +/- ajustado de cada jugador, puesto a prueba"
 description: "RAPM de la ACB con diez temporadas de jugada a jugada. Predice mejor el margen futuro que el +/- bruto y el on/off, y su ranking trae intervalos."
-pubDate: "2026-11-30T08:00:00.000Z"
+pubDate: "2026-11-30T07:00:00.000Z"
 category: "Análisis"
 heroImage: "../../assets/blog/rapm-acb/hero.jpg"
 heroAlt: "Silueta luminosa de un jugador botando el balón sobre una pista con diez jugadores, una matriz de quintetos a la izquierda y un gráfico de barras con intervalos de incertidumbre a la derecha, ilustrando el RAPM de la ACB"
