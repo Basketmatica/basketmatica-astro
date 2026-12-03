@@ -6,23 +6,23 @@ import { postPath } from '../lib/urls';
 import { CONTACT_EMAIL, SOCIAL } from '../consts';
 
 const title = 'Servicios de análisis de datos';
-const description = 'Ayudo a clubes y entidades deportivas a tomar decisiones objetivas basadas en datos: modelos predictivos, scouting automatizado y análisis de eficiencia.';
+const description = 'Informes de rendimiento y de rival, rotaciones y quintetos y modelos a medida para clubes y cuerpos técnicos. El primer informe sobre vuestro equipo es gratis.';
 
 const services: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: 'cpu',
-    title: 'Modelos predictivos a medida',
-    desc: 'Predicción de rendimiento, proyección de jugadores y simulación de escenarios. Modelos entrenados sobre los datos reales de tu equipo, diseñados como Ingeniero de IA.',
-  },
-  {
     icon: 'clipboardcheck',
-    title: 'Reportes automatizados de scouting',
-    desc: 'Scripts en Python que generan informes de rival o de jugador en segundos. Ahorra horas de trabajo a tu staff técnico con datos actualizados y listos para usar.',
+    title: 'Informes de rendimiento y de rival',
+    desc: 'Qué os define en ataque y en defensa, cómo evolucionáis, dónde se ganan o se pierden los partidos y qué vigilar del próximo rival. Cada informe empieza por lo que significa para vosotros, no por los gráficos.',
   },
   {
     icon: 'chart',
-    title: 'Análisis de eficiencia y rotaciones',
-    desc: 'Lineup analysis, métricas de impacto real y evaluación de combinaciones de quintetos. Decisiones de rotación respaldadas por evidencia estadística.',
+    title: 'Rotaciones y quintetos',
+    desc: 'Qué combinaciones funcionan y cuáles os cuestan puntos, con el rendimiento del equipo con cada jugador en pista y en el banquillo. Y con la cautela que piden las muestras pequeñas.',
+  },
+  {
+    icon: 'cpu',
+    title: 'Modelos a medida',
+    desc: 'Proyección de rendimiento, simulación de escenarios o la pregunta concreta que tengáis, con modelos entrenados sobre vuestros datos. Para cuando la pregunta va más allá de un informe.',
   },
 ];
 
@@ -34,15 +34,16 @@ const work = [
 ];
 
 const steps = [
-  { n: '1', title: 'Conversación', text: 'Entendemos la decisión que quieres tomar y qué datos tienes. Sin coste.' },
-  { n: '2', title: 'Propuesta', text: 'Alcance, entregables y plazo por escrito, antes de empezar.' },
-  { n: '3', title: 'Entrega', text: 'Informes, modelos o scripts documentados, listos para usar por tu staff.' },
+  { n: '1', title: 'Informe de muestra', text: 'Os preparo un informe gratuito sobre vuestro equipo con los datos públicos de vuestra competición.' },
+  { n: '2', title: 'Conversación', text: 'Veinte minutos para entender qué decisiones tomáis y qué os sería útil. Sin coste.' },
+  { n: '3', title: 'Propuesta', text: 'Alcance, entregables, plazo y precio por escrito, antes de empezar.' },
+  { n: '4', title: 'Entrega', text: 'Informes listos para usar por el cuerpo técnico, con lo que significan explicado en castellano llano.' },
 ];
 
 const forWho: { icon: IconName; label: string }[] = [
-  { icon: 'ball', label: 'Clubes de baloncesto (ACB, LF, categorías FEB, divisiones regionales)' },
+  { icon: 'ball', label: 'Clubes de categorías FEB y Liga Femenina sin departamento de datos' },
   { icon: 'users', label: 'Cuerpos técnicos que quieren ir más allá del box score' },
-  { icon: 'building', label: 'Organizaciones y federaciones deportivas' },
+  { icon: 'building', label: 'Federaciones y organizaciones deportivas' },
   { icon: 'newspaper', label: 'Medios y periodistas que necesitan datos rigurosos' },
 ];
 ---
@@ -54,9 +55,8 @@ const forWho: { icon: IconName; label: string }[] = [
       <p class="eyebrow">Análisis profesional · Basketmática</p>
       <h1>Decisiones basadas en evidencia</h1>
       <p class="srv-sub">
-        Más allá de la divulgación, ayudo a equipos y organizaciones a tomar decisiones
-        objetivas. Sin intuición de barra, sin hojas Excel interminables: datos reales,
-        modelos robustos y resultados accionables.
+        Trabajo con clubes y cuerpos técnicos que no tienen departamento de datos.
+        No os doy más números: os explico qué dicen los vuestros y qué podéis hacer con ellos.
       </p>
     </section>
 
@@ -113,32 +113,33 @@ const forWho: { icon: IconName; label: string }[] = [
     <section class="srv-cta">
       <h2>Hablemos</h2>
       <p>
-        Si tienes un reto analítico concreto o simplemente quieres explorar qué es posible con
-        los datos de tu equipo, escríbeme. La primera conversación no tiene coste.
+        Si queréis el informe de muestra de vuestro equipo o tenéis una pregunta concreta,
+        escribidme. La primera conversación no tiene coste.
       </p>
       <form id="contact-form" class="srv-form" action={`mailto:${CONTACT_EMAIL}`} method="get">
         <div class="srv-form-row">
           <label>Nombre<input name="nombre" required autocomplete="name" /></label>
           <label>Club u organización<input name="organizacion" autocomplete="organization" /></label>
         </div>
-        <label>¿Qué necesitas?
+        <label>¿Qué necesitáis?
           <select name="tipo">
-            <option>Modelos predictivos</option>
-            <option>Reportes de scouting</option>
-            <option>Análisis de eficiencia y rotaciones</option>
+            <option>Informe de muestra de mi equipo</option>
+            <option>Informe de rendimiento o de rival</option>
+            <option>Rotaciones y quintetos</option>
+            <option>Un modelo a medida</option>
             <option>Datos para un medio o proyecto</option>
             <option>Otra cosa</option>
           </select>
         </label>
-        <label>Cuéntame el reto<textarea name="body" rows="4" required></textarea></label>
+        <label>Contadme qué queréis saber<textarea name="body" rows="4" required></textarea></label>
         <input type="hidden" name="subject" value="Consulta desde basketmatica.com" />
         <div class="srv-cta-actions">
           <button type="submit" class="btn-primary">Preparar el correo</button>
           <a href={SOCIAL.x} class="btn-outline" target="_blank" rel="noopener">Contactar en X</a>
         </div>
-        <p class="srv-form-note">Se abrirá tu programa de correo con el mensaje listo para enviar a {CONTACT_EMAIL}. No se guarda nada en esta web.</p>
+        <p class="srv-form-note">Se abrirá el programa de correo con el mensaje listo para enviar a {CONTACT_EMAIL}. No se guarda nada en esta web.</p>
       </form>
-      <p class="srv-cta-note">También puedes ver mi trabajo y metodología en <a href="/articulos/">los artículos del blog</a>.</p>
+      <p class="srv-cta-note">También podéis ver mi trabajo y mi método en <a href="/articulos/">los artículos del blog</a>.</p>
     </section>
 
   </article>
