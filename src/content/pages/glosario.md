@@ -114,6 +114,26 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/2014770253348110381)
 
+#### Consistencia y suelo
+
+**Definición:** Dos formas de medir la regularidad de un equipo a partir de su Net Rating partido a partido. La consistencia es la desviación típica de esos Net Rating: cuánto se aleja cada noche del nivel medio del equipo. El suelo es su peor partido.
+
+**Fórmula:**
+
+$$
+\text{Consistencia} = \sigma\left(\mathrm{NetRtg}_1, \dots, \mathrm{NetRtg}_n\right)
+$$
+
+$$
+\text{Suelo} = \min_k \, \mathrm{NetRtg}_k
+$$
+
+donde $\mathrm{NetRtg}_k$ es el Net Rating del equipo en el partido $k$ y $n$, los partidos jugados.
+
+**Es útil para:** Distinguir equipos estables de equipos imprevisibles con el mismo nivel medio. La desviación típica tiene un punto ciego: es simétrica y castiga igual una paliza a favor que una en contra. Tras siete jornadas de la ACB 2026/27, Manresa (1-6, desviación de 14,8) salía más regular que el Real Madrid (7-0, 17,1), cuyos picos de +41 y +46 inflaban la cifra. El suelo lo corrige: el Madrid no había bajado de +2 en ningún partido. Regularidad no es fiabilidad: la primera mide la dispersión; la segunda, el suelo. Con pocos partidos, la desviación todavía mezcla estilo y ruido de muestra.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2119701834919207314)
+
 #### Creation-Adjusted Turnover Percentage (cTOV%)
 
 **Definición:** Reformulación del TOV% que divide las pérdidas entre el Offensive Load en lugar de entre las posesiones que el jugador finaliza. Así, las pérdidas se reparten sobre todo lo que el jugador hace en ataque, incluida la creación para otros.
@@ -192,6 +212,26 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1809359563503857952)
 
+#### Dieta de tiro
+
+**Definición:** Reparto de los tiros de campo de un jugador o equipo por zonas de la pista: junto al aro, resto de la pintura, media distancia, triple de esquina y resto de triples. Se combina con los puntos por tiro de cada zona (su porcentaje de acierto por el valor del tiro) para saber cuánto rinde esa forma de tirar.
+
+**Fórmula:**
+
+$$
+\mathrm{PPT}_z = v_z \times \frac{\FGM_z}{\FGA_z}
+$$
+
+$$
+\mathrm{PPT} = \sum_z \frac{\FGA_z}{\FGA} \times \mathrm{PPT}_z
+$$
+
+donde $z$ es cada zona, $v_z$ el valor del tiro (2 o 3) y $\FGA_z/\FGA$ el peso de la zona en la dieta. A diferencia del PPA, los puntos por tiro no cuentan los tiros libres.
+
+**Es útil para:** Explicar la eficiencia de un equipo por la calidad de sus tiros y no solo por su puntería. En la ACB 2025-26, un tiro junto al aro rindió 1,41 puntos; un triple de esquina, 1,16; el resto de triples, 1,03, y la media distancia, 0,76. La fórmula separa un cambio de puntos por tiro en dieta (dónde se tira) y puntería (cuánto se mete en cada zona): basta con calcular la dieta de hoy con el acierto de antes. Entre 2016-17 y 2025-26, la ACB pasó de 1,057 a 1,083 puntos por tiro; con la puntería de 2016-17 y la dieta de 2025-26 habría hecho 1,089, así que toda la mejora salió de cambiar media distancia (del 13,7% al 9,4% de los tiros) por triple de esquina. Las medias de la liga no valen para cada tirador: hay especialistas que sacan más de la media distancia que de un triple medio.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2130996500855664962)
+
 #### Dunk Score
 
 **Definición:** Métrica desarrollada por NBA Stats basada en IA y datos de tracking que mide la calidad de un mate realizado por un jugador durante un partido o temporada.
@@ -236,7 +276,7 @@ $$
 \mathrm{V}_{esp} = \mathrm{PJ} \times \%\mathrm{V}_{esp}
 $$
 
-donde PTS y PTS<sub>riv</sub> son los puntos a favor y en contra en la temporada, PJ los partidos jugados y k un exponente que depende de la competición. En béisbol ronda 2 y en la NBA se suele usar 14. Calibrado con ocho temporadas de la ACB, el valor que mejor ajusta es 10,7: cada partido tiene muchas posesiones y una ventaja pequeña de puntos se traduce en muchas victorias.
+donde PTS y PTS<sub>riv</sub> son los puntos a favor y en contra en la temporada, PJ los partidos jugados y k un exponente que depende de la competición. En béisbol ronda 2 y en la NBA se suele usar 14. Calibrado con ocho temporadas de la ACB, el valor que mejor ajusta es 10,7: cada partido tiene muchas posesiones y una ventaja pequeña de puntos se traduce en muchas victorias. Con una sola temporada el ajuste oscila (en la ACB 2025/26, los valores entre 11 y 12 daban el menor error), y por eso en los hilos de una temporada concreta se usa un k algo distinto.
 
 **Es útil para:** Separar el nivel de un equipo de la suerte en los partidos igualados. En la ACB, el desvío no se repite de una temporada a la siguiente (r = 0,05 en 99 pares de temporadas), así que un equipo que gana muy por encima de sus puntos tiende a acercarse a ellos el año siguiente.
 
@@ -270,6 +310,22 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1934224789121499286)
 
+#### Forma
+
+**Definición:** Nivel reciente de un equipo, medido como su Net Rating medio en una ventana móvil de las últimas jornadas (en Basketmática, cinco) y comparado con el de toda la temporada.
+
+**Fórmula:**
+
+$$
+\text{Forma} = \frac{1}{5}\sum_{k=n-4}^{n} \mathrm{NetRtg}_k
+$$
+
+donde $\mathrm{NetRtg}_k$ es el Net Rating del equipo en la jornada $k$ y $n$, la última jornada jugada.
+
+**Es útil para:** Separar la foto acumulada de la clasificación de la tendencia. El tamaño de la ventana es un equilibrio: un partido es una noche y toda la temporada ya no es la forma. Tras trece jornadas de la Euroliga 2026/27, Anadolu Efes era 12º en Net Rating de temporada (+0,1) y 1º en las últimas cinco (+11,7); Panathinaikos, 2º y 12º. Con cinco partidos la muestra es corta, así que conviene mirar también contra quién se jugaron.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2124050492863246374)
+
 #### Four Factors
 
 **Definición:** Concepto creado por Dean Oliver que engloba cuatro métricas clave que tienen una alta correlación con la victoria en un juego: Effective Field Goal Percentage (40%), Turnover Percentage (25%), Offensive Rebound Percentage (20%) y Free Throw Rate (15%). Entre paréntesis figuran los pesos aproximados que Dean Oliver asignaba a cada factor.
@@ -292,6 +348,22 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1809359551227113715)
 
+#### Home-Court Advantage (HCA)
+
+**Definición:** También llamado factor cancha, es la ventaja de jugar en casa. En una liga se mide con el margen medio del equipo local en todos los partidos.
+
+**Fórmula:**
+
+$$
+\mathrm{HCA} = \frac{1}{N}\sum_{p=1}^{N} \left(\PTS_{loc,p} - \PTS_{vis,p}\right)
+$$
+
+donde $N$ es el número de partidos de la liga y los subíndices *loc* y *vis* indican el equipo local y el visitante de cada partido $p$.
+
+**Es útil para:** Poner en contexto los récords en casa y fuera. En la Euroliga 2026/27, tras quince jornadas, el local ganaba el 52,7% de los partidos, por +2,8 puntos de media. En un equipo, la diferencia entre su margen en casa y fuera cuenta el factor cancha dos veces (lo gana en su pista y lo cede en la ajena), así que lo esperado es el doble del de la liga (+5,6). Con 7 u 8 partidos por lado, el azar ya separa mucho a los equipos: para saber si una cancha pesa de verdad hay que comparar con la dispersión que da el azar, barajando qué partidos se jugaron en casa (test de permutación). Fenerbahce, 8-0 en casa y 2-5 fuera, tenía una diferencia de +23,4, cuatro veces la esperada. Esa diferencia no corrige por calendario: los rivales de casa y de fuera no son los mismos.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2129118520306754009)
+
 #### Net Rating (NetRtg)
 
 **Definición:** Métrica que mide la diferencia entre los puntos anotados y los puntos recibidos por cada 100 posesiones.
@@ -302,7 +374,7 @@ $$
 \mathrm{NetRtg} = \mathrm{OffRtg} - \mathrm{DefRtg}
 $$
 
-**Es útil para:** Evaluar de forma integral el rendimiento de un equipo (o de un jugador o alineación, mientras están en pista), combinando su eficiencia ofensiva y defensiva en una sola métrica. Al estar normalizada por 100 posesiones, permite comparar fácilmente equipos con diferentes ritmos de juego.
+**Es útil para:** Evaluar de forma integral el rendimiento de un equipo (o de un jugador o alineación, mientras están en pista), combinando su eficiencia ofensiva y defensiva en una sola métrica. Al estar normalizada por 100 posesiones, permite comparar fácilmente equipos con diferentes ritmos de juego. Se puede partir en el aporte del ataque y el de la defensa (Relative Ratings) y conviene leerlo junto a la calidad de los rivales (SOS); con un solo partido y un margen corto, el error al estimar las posesiones puede pesar más que la diferencia real.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1918994269546656114)
 
@@ -356,6 +428,26 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1809359551227113715)
 
+#### On/Off
+
+**Definición:** Compara el margen de un equipo con un jugador en pista y con él en el banquillo. Desde el boxscore sale con una resta: el margen final del equipo menos el Plus-Minus del jugador es el margen con él sentado.
+
+**Fórmula:**
+
+$$
+\text{Margen}_{off} = \text{Margen}_{eq} - \text{Plus-Minus}
+$$
+
+$$
+\text{On/Off} = 40 \times \frac{\text{Plus-Minus}}{\MP} - 40 \times \frac{\text{Margen}_{off}}{\MP_{eq}/5 - \MP}
+$$
+
+donde Margen<sub>eq</sub> es la diferencia final del partido para el equipo del jugador. Los dos márgenes se llevan a 40 minutos (48 en la NBA) para poder compararlos.
+
+**Es útil para:** Leer el Plus-Minus con su otra mitad. En la J9 de la ACB 2026/27, Tyler Kalinoski fue +33 en una victoria de Unicaja por 23: en sus 16 minutos en el banquillo, Unicaja perdió por 10. Francis Alonso fue −23 en una derrota de Breogán por 18, que ganó por 5 sus minutos sin él. Como el Plus-Minus se reparte entre los cinco de pista, lo informativo es cuánto se separa del margen del equipo. En un partido es una anécdota; con una temporada ya es una muestra (Guillem Vives, J1–J9: Zaragoza +19,2 por 40 minutos con él y −15,8 sin él). Sigue sin descontar compañeros ni rivales, que es lo que hacen el APM y el RAPM.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2124775301834224046)
+
 #### PACE
 
 **Definición:** Mide el número de posesiones que un equipo juega por cada 48 minutos (ponderación NBA), indicando la velocidad del juego. En competiciones FIBA (ACB, Euroliga) se normaliza a 40 minutos.
@@ -366,9 +458,25 @@ $$
 \mathrm{PACE} = 48 \times \frac{\POS_{eq} + \POS_{riv}}{2 \times (\MP_{eq}/5)}
 $$
 
-**Es útil para:** Analizar la dinámica de un equipo en cuanto a su estilo de juego, ya sea que prefiera un ritmo más rápido o uno más controlado.
+**Es útil para:** Analizar la dinámica de un equipo en cuanto a su estilo de juego, ya sea que prefiera un ritmo más rápido o uno más controlado. Al dividir por los minutos jugados, la fórmula descuenta las prórrogas: contar posesiones por partido sin ese ajuste infla el ritmo de quien juega 45 minutos. Por la misma razón, para comparar la NBA con una liga FIBA hay que llevar las dos a los mismos minutos: de las 24 posesiones por partido que separan la NBA de la ACB, más de la mitad salen de los 8 minutos de reloj.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1818345459838067053)
+
+#### Peso de cada cuarto
+
+**Definición:** Parte de las diferencias entre los resultados de los partidos que explica cada cuarto. Como el margen final es la suma exacta de los márgenes de cada cuarto, su varianza se reparte entre ellos sin resto.
+
+**Fórmula:**
+
+$$
+w_q = \frac{\mathrm{Cov}(M_q, M)}{\mathrm{Var}(M)}, \qquad M = \sum_q M_q, \qquad \sum_q w_q = 1
+$$
+
+donde $M_q$ es el margen del cuarto $q$ (las prórrogas cuentan como un periodo más) y $M$, el margen final, calculados sobre todos los partidos de una competición.
+
+**Es útil para:** Contrastar la idea de que el último cuarto decide. En la Euroliga 2026/27 (160 partidos), el 1º cuarto pesó un 33,5%; el 3º, un 26,6%; el 2º, un 22,9%, y el 4º, solo un 16,5%: quien gana el último cuarto gana el partido el 60% de las veces. El 4º cuarto decide cuando se llega igualado (con ±5 o menos tras el 3º, quien lo gana se lleva el 90,4% de los partidos), pero con 10 o más de ventaja el que manda lo administra: pierde ese cuarto dos de cada tres veces y aun así gana el 96% de los partidos. Es una medida descriptiva, no causal: el bajo peso del 4º cuarto mezcla gestión de ventajas y minutos de la basura.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2132023037092626621)
 
 #### Player Efficiency Rating (PER)
 
@@ -396,7 +504,7 @@ $$
 \text{Plus-Minus} = \PTS_{eq}^{\text{(en pista)}} - \PTS_{riv}^{\text{(en pista)}}
 $$
 
-**Es útil para:** Evaluar cómo cambia el rendimiento de un equipo con un jugador en particular en la cancha, aunque no considera el contexto de los compañeros y oponentes.
+**Es útil para:** Evaluar cómo cambia el rendimiento de un equipo con un jugador en particular en la cancha, aunque no considera el contexto de los compañeros y oponentes. Su otra mitad, el margen del equipo con el jugador en el banquillo, es el On/Off.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1828039339936215291)
 
@@ -424,9 +532,23 @@ $$
 \mathrm{POS} = \FGA + \TOV + 0{,}4 \times \FTA - \ORB
 $$
 
-**Es útil para:** Evaluar el rendimiento de un equipo o jugador en relación con las oportunidades que tienen para anotar. Permite comparar el ritmo, la eficiencia ofensiva y defensiva de los equipos, ya que la posesión determina las oportunidades disponibles para anotar puntos. Importante anotar que un rebote ofensivo no genera una nueva posesión, sencillamente extiende la actual (por ello se restan los rebotes ofensivos en la fórmula).
+**Es útil para:** Evaluar el rendimiento de un equipo o jugador en relación con las oportunidades que tienen para anotar. Permite comparar el ritmo, la eficiencia ofensiva y defensiva de los equipos, ya que la posesión determina las oportunidades disponibles para anotar puntos. Importante anotar que un rebote ofensivo no genera una nueva posesión, sencillamente extiende la actual (por ello se restan los rebotes ofensivos en la fórmula). Cada equipo se estima con su propio boxscore, y en un mismo partido las dos estimaciones pueden separarse varias posesiones, porque los rebotes y pérdidas de equipo no se apuntan a ningún jugador y el multiplicador de los tiros libres es un promedio. La corrección habitual es promediar las dos y usar el mismo denominador para ambos equipos: así el signo del Net Rating siempre coincide con el del marcador.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1848769578127806966)
+
+#### Posesiones de tiro (TSA)
+
+**Definición:** Estima cuántas posesiones terminan en un intento de tiro de un jugador o equipo, sumando los tiros de campo y los viajes a la línea de tiros libres. En inglés, True Shooting Attempts. Es el denominador del TS%.
+
+**Fórmula:**
+
+$$
+\mathrm{TSA} = \FGA + 0{,}44 \times \FTA
+$$
+
+**Es útil para:** Contar cuántas veces llega a tirar un equipo, algo que los porcentajes no ven: el eFG% mide los tiros que existieron, no los que nunca llegaron por una pérdida. Con las mismas posesiones, un equipo solo suma posesiones de tiro perdiendo menos balones o capturando más rebotes ofensivos. En la J4 de la ACB 2026/27, el Barça tiró por encima de la mediana de la jornada (64,4% de eFG) y perdió de 24 en Badalona con 64,3 posesiones de tiro frente a las 73,9 del Joventut. En jugadores sirve de umbral de volumen para ordenar el TS%, y dividiendo los puntos entre las posesiones de tiro se obtienen los puntos por intento, el doble del TS% expresado como cociente.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2112076537621332273)
 
 #### RAPTOR
 
@@ -460,6 +582,30 @@ donde $y_s$ son los puntos por 100 posesiones de cada *stint*, $X_s$ marca quié
 
 [**Ampliación/Aplicación**](/2026/11/30/rapm-acb/)
 
+#### Relative Ratings (rOffRtg / rDefRtg)
+
+**Definición:** Expresan el ataque y la defensa de un equipo como distancia a la media de la liga, de forma que los dos se leen igual (positivo es mejor que la media) y su suma da el Net Rating.
+
+**Fórmula:**
+
+$$
+\mathrm{rOffRtg} = \mathrm{OffRtg} - \mathrm{OffRtg}_{liga}
+$$
+
+$$
+\mathrm{rDefRtg} = \mathrm{DefRtg}_{liga} - \mathrm{DefRtg}
+$$
+
+$$
+\mathrm{NetRtg} = \mathrm{rOffRtg} + \mathrm{rDefRtg}
+$$
+
+La suma cuadra porque en una liga los puntos anotados y encajados son los mismos, así que OffRtg<sub>liga</sub> = DefRtg<sub>liga</sub>. Algunas fuentes publican el relativo defensivo con el signo contrario (negativo es mejor).
+
+**Es útil para:** Ver de dónde sale el Net Rating de un equipo y comparar perfiles con el mismo nivel. Tras once jornadas de la Euroliga 2026/27, el Real Madrid (+9,5 en ataque, +0,1 en defensa) y Estrella Roja (−2,7 y +11,0) eran 3º y 4º en Net Rating con recetas opuestas. Medir la distancia a la media es mejor que mirar el puesto en el ranking: en mitad de la tabla el puesto exagera las diferencias (del 8º al 11º en defensa había 1,7 puntos) y en los extremos las encoge.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2121547736105582687)
+
 #### Shot Making Efficiency
 
 **Definición:** Métrica desarrollada por BBall Index que mide el rendimiento en el tiro de un jugador en comparación con lo esperado. Calcula un eFG% esperado basado en la dificultad del tiro, considerando factores como localización, tipo de tiro y nivel de contestación, y lo compara con el eFG% real.
@@ -467,6 +613,26 @@ donde $y_s$ son los puntos por 100 posesiones de cada *stint*, $X_s$ marca quié
 **Es útil para:** Evaluar con precisión la efectividad de un jugador, ajustando los resultados según el promedio de la liga en tiros de dificultad equivalente. Esto permite minimizar sesgos derivados de tamaños de muestra pequeños y tener en cuenta múltiples factores que influyen en la calidad del tiro.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1880950972861591804)
+
+#### Simple Rating System (SRS)
+
+**Definición:** Rating de equipo que ajusta la diferencia media de puntos por la calidad de los rivales. Es la suma de la diferencia media del equipo y el SRS medio de sus rivales; como la calidad de cada rival depende a su vez de sus propios rivales, la definición es circular y se resuelve por iteración. Es el que publica Basketball Reference.
+
+**Fórmula:**
+
+$$
+\mathrm{SRS}_i = \overline{\mathrm{Dif}}_i + \frac{1}{n_i}\sum_{j \in R_i} \mathrm{SRS}_j
+$$
+
+donde $\overline{\mathrm{Dif}}_i$ es la diferencia media de puntos por partido del equipo $i$, $R_i$ son sus rivales (uno por partido) y $n_i$, sus partidos jugados. Se centra en cero: la media de la liga es 0. La versión de un solo partido es el margen ajustado al rival:
+
+$$
+\text{Margen ajustado} = \text{Margen} + \overline{\mathrm{Dif}}_{riv}
+$$
+
+**Es útil para:** Leer una clasificación o una racha según contra quién se ha jugado. El SRS se lee como los puntos por partido que un equipo es mejor o peor que uno medio ante un calendario medio. En la ACB 2026/27, el Manresa ganó cinco seguidos con +7,6 de margen medio ante rivales con −7,0 de diferencia media: ajustada, la racha quedaba en +0,6 por partido. Tras doce jornadas, el Unicaja iba 5-7 pero era 6º en SRS (+2,5), y el Real Madrid, con el calendario más fácil, bajaba de +20,4 a +17,4. La versión básica no ajusta por cancha ni por ritmo, y con pocas jornadas los calendarios todavía están muy desequilibrados.
+
+<!-- PENDIENTE: [**Ampliación/Aplicación**](URL) — hilo ACB J11-J12 (SRS) -->
 
 #### Steal Percentage (STL%)
 
@@ -481,6 +647,22 @@ $$
 **Es útil para:** Determinar qué jugadores fuerzan más pérdidas en defensa de manera eficiente, sin depender únicamente del conteo total de robos. Es clave para identificar defensores disruptivos en el perímetro o en líneas de pase, ajustando las comparaciones según el contexto de juego.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1903766108357664824)
+
+#### Strength of Schedule (SOS)
+
+**Definición:** Mide la dificultad del calendario de un equipo como la calidad media de los rivales a los que se ha enfrentado. La calidad de cada rival se mide con su Net Rating o su diferencia de puntos de la temporada.
+
+**Fórmula:**
+
+$$
+\mathrm{SOS}_i = \frac{1}{n_i}\sum_{j \in R_i} \mathrm{NetRtg}_j
+$$
+
+donde $R_i$ son los rivales del equipo $i$ (uno por partido) y $n_i$, sus partidos jugados.
+
+**Es útil para:** Saber cuánto de un Net Rating es del equipo y cuánto del rival: un +10 ante el último no vale lo mismo que ante el primero. Tras nueve jornadas de la Euroliga 2026/27, los cuatro mejores Net Rating tenían el calendario en negativo (Panathinaikos −4,8, Real Madrid −4,0) y el más duro era el de Anadolu Efes (+5,3). Tiene una objeción de circularidad: la calidad de los rivales se mide con un Net Rating que a su vez depende de sus propios rivales. El SRS la corrige calculando todos los ratings a la vez.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2116587776804262211)
 
 #### Top Down Metrics
 
@@ -500,7 +682,7 @@ $$
 \mathrm{TS\%} = 100 \times \frac{\PTS}{2 \times (\FGA + 0{,}44 \times \FTA)}
 $$
 
-**Es útil para:** Evaluar la eficiencia total en el tiro, integrando tiros de campo, triples y tiros libres, lo que permite comparar jugadores con diferentes estilos de anotación.
+**Es útil para:** Evaluar la eficiencia total en el tiro, integrando tiros de campo, triples y tiros libres, lo que permite comparar jugadores con diferentes estilos de anotación. No es un porcentaje de acierto: puede pasar del 100% (el máximo es 150%, un triple en cada posesión de tiro). Con pocas posesiones de tiro, un solo partido lo mueve mucho, así que para ordenar jugadores necesita un umbral de volumen.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1819680396662984860)
 
@@ -556,6 +738,46 @@ $$
 **Es útil para:** Proporcionar una visión rápida y comprensible del rendimiento total de un jugador en un partido, aunque no ajusta para el contexto o la calidad de la competición.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1804495718205247706)
+
+#### Volumen y acierto
+
+**Definición:** Descomposición exacta del margen de un partido en dos partes: el volumen (cuántas veces tira cada equipo) y el acierto (cuántos puntos saca de cada intento). Los intentos son las posesiones de tiro.
+
+**Fórmula:**
+
+$$
+\text{Volumen} = (I - I_{riv}) \times \frac{p + p_{riv}}{2}
+$$
+
+$$
+\text{Acierto} = (p - p_{riv}) \times \frac{I + I_{riv}}{2}
+$$
+
+$$
+\text{Margen} = \text{Volumen} + \text{Acierto}
+$$
+
+donde $I = \FGA + 0{,}44 \times \FTA$ son los intentos (posesiones de tiro) y $p = \PTS / I$, los puntos por intento, del equipo o, con el subíndice *riv*, del rival.
+
+**Es útil para:** Saber si un equipo gana por tirar mejor o por tirar más. Como los dos equipos juegan casi las mismas posesiones, el volumen solo sale de perder menos balones y capturar más rebotes ofensivos. En la J14 de la Euroliga 2026/27, Olympiacos ganó de 25 a Hapoel con prácticamente el mismo acierto (1,31 y 1,29 puntos por intento): 23,7 puntos fueron volumen y 1,3, acierto. A diferencia del eFG%, el acierto incluye los tiros libres. En la temporada, el ganador anotó más por intento en 111 de 140 partidos: el acierto manda, pero hay equipos que viven del volumen (Valencia, +8,4 por partido de volumen y −1,5 de acierto).
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2126636109904154759)
+
+#### Win Probability (WP)
+
+**Definición:** Probabilidad de que un equipo gane un partido según el marcador y el tiempo que queda. La versión empírica cuenta, en partidos anteriores, cuántas veces ganó el equipo que mandaba por esa misma ventaja en ese mismo minuto.
+
+**Fórmula:**
+
+$$
+\mathrm{WP}(v, t) = \frac{\text{victorias de quien mandaba de } v \pm 1 \text{ en el minuto } t}{\text{partidos con esa ventaja en ese minuto}}
+$$
+
+donde $v$ es la ventaja en puntos y $t$, el minuto. Agrupar cada ventaja con ±1 punto da más muestra.
+
+**Es útil para:** Poner precio a una ventaja, que vale puntos y reloj. Con 2.924 partidos de la ACB (de 2016/17 a 2025/26), quien mandaba de 16 a 18 en el minuto 23 ganó el 93,2% de las veces; de 11 a 13 en el minuto 28, el 94,5%, y de 8 a 10 al acabar el primer cuarto, solo el 76,9%. Hay que leerla con una objeción: lo improbable en un partido es frecuente en una jornada. Con nueve partidos, en el 88,1% de las jornadas alguien pierde una ventaja de 9 o más. Los modelos más completos añaden quién tiene la posesión, la calidad de los equipos o el factor cancha.
+
+[**Ampliación/Aplicación**](https://x.com/basketmatica/status/2129848389449973966)
 
 #### Win Shares (WS)
 
