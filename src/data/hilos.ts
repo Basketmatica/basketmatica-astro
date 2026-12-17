@@ -72,4 +72,5 @@ export const threads: Thread[] = [
   { fecha: 'Noviembre 2026',  tema: '🛡️', tipo: 'concepto', titulo: 'DRtg: cómo leer el rating defensivo de un jugador',                    url: 'https://x.com/basketmatica/status/2125567837389332892' },
   { fecha: 'Diciembre 2026',  tema: '🧠', tipo: 'concepto', titulo: 'Rebote y victorias: más consecuencia que causa',                       url: 'https://x.com/basketmatica/status/2128097373729738882' },
   { fecha: 'Diciembre 2026',  tema: '🏀', tipo: 'caso',     titulo: 'Dieta de tiro en la ACB: la media distancia cede ante el triple de esquina', url: 'https://x.com/basketmatica/status/2130996486246924638' },
+  { fecha: 'Diciembre 2026',  tema: '💻', tipo: 'concepto', titulo: 'Dato sorprendente = ruido',                                            url: 'https://x.com/basketmatica/status/2133171040700563615' },
 ];
