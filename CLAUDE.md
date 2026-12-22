@@ -25,9 +25,14 @@ desplegado en GitHub Pages. Buscador estático, tema claro/oscuro y comprobacion
   Equipos, Eventos, Herramientas, Jugadores. Añadir una exige tocar ambos ficheros.
 - Fórmulas con KaTeX (`$$…$$`) y siglas unificadas mediante macros (`\FGA`, `\MP`…) definidas en
   `astro.config.mjs`. Leyenda de siglas al inicio del glosario.
-- Diseño: tokens en `src/styles/tokens.css` (paleta crema/espresso/teal, con tema oscuro), estilos
-  globales en `global.css`. En componentes usar siempre `var(--…)`: un color fijo rompe el tema oscuro.
-  Iconos con `Icon.astro` (SVG propio), no emojis.
+- Diseño: tokens en `src/styles/tokens.css` (crema/espresso, claro y oscuro con `light-dark()`),
+  estilos globales en `global.css`. En componentes usar siempre `var(--…)`: un color fijo rompe el
+  tema oscuro. Papeles: **teal = lo que se pulsa; teja (`--data`) = el dato**. Tamaños, espacios y
+  radios salen de la escala de tokens. Iconos con `Icon.astro` (SVG propio), no emojis.
+- Reutilizar antes de crear: `PageHeader`, `SectionHeader`, `SearchField`, `Cover`, `ArticleList`
+  y la clase `.chip`.
+- Portadas: generadas desde `src/covers/` (claro y oscuro). O datos reales o esquema sin cifras;
+  nada inventado ni logos de terceros. Cómo añadir una, en `README.md`.
 - Scripts de cliente: el sitio usa `ClientRouter`, que no vuelve a ejecutar los scripts de módulo.
   Enlazar eventos con `astro:page-load` o por delegación en `document`, nunca solo al cargar.
 - Datos con fuente única: herramientas (`src/data/herramientas.ts`), hilos (`src/data/hilos.ts`),

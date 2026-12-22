@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import SearchField from '../components/SearchField.astro';
 
 const links = [
   { href: '/articulos/', label: 'Artículos' },
@@ -15,9 +15,8 @@ const links = [
     <h1>Esta página no existe o se ha movido</h1>
     <p class="intro">Prueba a buscar lo que necesitas o elige un camino:</p>
     <form class="nf-form" role="search" action="/buscar/" method="get">
-      <label class="sr-only" for="q404">Buscar</label>
-      <input id="q404" name="q" type="search" placeholder="Buscar en Basketmática…" />
-      <button type="submit" class="btn-primary"><Icon name="search" size={18} /> Buscar</button>
+      <SearchField id="q404" name="q" label="Buscar" placeholder="Buscar en Basketmática…" />
+      <button type="submit" class="btn-primary">Buscar</button>
     </form>
     <ul class="nf-links">
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -26,12 +25,9 @@ const links = [
 </BaseLayout>
 
 <style>
-  .nf { padding-block: 4rem; text-align: center; }
-  .nf-code { font-family: var(--font-mono); font-size: 1rem; color: var(--accent-600); letter-spacing: .2em; margin: 0 0 .5rem; }
-  .nf-form { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem 0; }
-  .nf-form input {
-    min-width: 260px; padding: .7rem 1rem; font: inherit; border: 1px solid var(--line);
-    border-radius: 8px; background: var(--surface); color: var(--ink);
-  }
-  .nf-links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: .6rem 1.4rem; justify-content: center; flex-wrap: wrap; }
+  .nf { padding-block: var(--space-8); text-align: center; }
+  .nf-code { font-family: var(--font-mono); font-size: var(--fs-base); color: var(--data-ink); letter-spacing: .2em; margin: 0 0 var(--space-2); }
+  .nf-form { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; margin: var(--space-5) 0; }
+  .nf-form :global(.search-field) { min-width: min(20rem, 100%); }
+  .nf-links { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; gap: .6rem 1.4rem; justify-content: center; flex-wrap: wrap; }
 </style>

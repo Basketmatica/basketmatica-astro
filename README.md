@@ -28,9 +28,11 @@ npm run verify       # check + build + check:links (lo mismo que hace el CI)
 | `src/pages/[...path].astro` | Genera cada artículo en `/AAAA/MM/DD/slug/`. |
 | `src/pages/search-index.json.ts` | Índice estático del buscador (`/buscar/`): artículos, glosario, herramientas, hilos y páginas. |
 | `src/layouts/` | `BaseLayout` (SEO, JSON-LD, tema, analítica), `BlogPost`, `ToolLayout`. |
-| `src/components/` | Componentes (tarjetas, nav, pie, `Icon`, `CategoryFilters`, `ShareLinks`, `IntervalChart`, newsletter…). |
+| `src/components/` | Componentes (`PageHeader`, `SectionHeader`, `Cover`, `SearchField`, tarjetas y listados, nav, pie, `Icon`, `IntervalChart`, newsletter…). |
+| `src/covers/` | Portadas generadas en el build: un módulo por portada, piezas comunes (`kit.ts`), registro (`index.ts`) y tipografías TTF. |
+| `src/pages/portadas/` | Endpoints estáticos que convierten cada portada en WebP (web) y PNG (redes). |
 | `src/data/` | `herramientas.ts` (listado de herramientas), `hilos.ts` (archivo de hilos), `metricas-semana.ts`. |
-| `src/lib/` | `urls.ts` (rutas, categorías, `isPublished`), `articles.ts` (listado, tiempo de lectura), `glosario.ts` (términos del glosario), `text.ts`. |
+| `src/lib/` | `urls.ts` (rutas, categorías, `isPublished`), `articles.ts` (listado, tiempo de lectura), `glosario.ts` (términos del glosario), `temas.ts` (icono de cada tema de hilos), `text.ts`. |
 | `src/consts.ts` | Título, redes sociales, email, newsletter, código de analítica. |
 | `src/styles/` | `tokens.css` (paleta clara y oscura), `global.css`. |
 | `src/assets/` | Imágenes (Astro las optimiza). Las de un artículo, en `blog/<slug>/`. |
@@ -47,7 +49,7 @@ npm run verify       # check + build + check:links (lo mismo que hace el CI)
    description: "140–160 caracteres, escrita a mano"
    pubDate: "2026-12-01T10:00:00.000Z"
    category: "Análisis"        # Análisis | Casos de Uso | Equipos | Eventos | Herramientas | Jugadores
-   heroImage: "../../assets/blog/<slug>/hero.jpg"
+   heroImage: "../../assets/blog/<slug>/hero.jpg"   # opcional: ver «Portadas»
    heroAlt: "Qué se ve en la imagen"
    draft: false
    ```
@@ -67,27 +69,51 @@ el build falla si el nombre no coincide con una ficha del glosario (así nunca s
 
 ### Añadir un hilo al archivo
 Añadir un objeto al array `threads` de `src/data/hilos.ts` (fecha, tema, tipo `concepto` | `caso`,
-título y URL). La página del archivo, la portada y el buscador lo recogen solos.
+título y URL). La página del archivo, la portada y el buscador lo recogen solos. La fecha va como
+«Junio 2024» (de ahí salen el orden y los años) y un tema nuevo necesita su icono en `src/lib/temas.ts`.
 
 ### Añadir una herramienta
 1. Crear `src/pages/herramientas/<slug>.astro` con `ToolLayout` (`appUrl` = app de Streamlit).
 2. Añadirla a `src/data/herramientas.ts`: el listado, el buscador y el resto salen de ahí.
-3. Si es la destacada, actualizar el bloque "Herramienta destacada" de `src/pages/index.astro`.
+3. Darle su portada (ver «Portadas») con el mismo `slug`.
+4. Si es la destacada, cambiar `FEATURED_TOOL` y el texto del bloque en `src/pages/index.astro`.
 
 Las herramientas actuales (ACB y NBA) son apps de Streamlit embebidas en un iframe; el sitio
 no tiene backend.
 
-### Tema claro / oscuro
-Sigue la preferencia del sistema y el visitante puede forzarlo con el botón del menú (se recuerda).
-Todos los colores son tokens de `src/styles/tokens.css`: en componentes usar siempre `var(--…)`
-(`--brand`, `--surface`, `--on-brand`, `--accent-600`…), nunca colores fijos.
+### Portadas
+La imagen de un artículo, herramienta o página sale de, por este orden:
+1. su portada en `src/covers/` (registrada por slug en `src/covers/index.ts`);
+2. si no tiene, el `heroImage` del artículo;
+3. si tampoco, la portada de su categoría. Ningún artículo se queda sin imagen.
+
+Para hacer una: crear un módulo en `src/covers/` que exporte un `Cover` (`alt` y `draw(c)`, que devuelve
+SVG sobre un lienzo de 1200×675) y registrarlo en `index.ts`. Usar los colores de la paleta `c`, nunca
+hex sueltos: cada portada se genera en claro y en oscuro y la web enseña la del tema activo. La tarjeta
+para redes es siempre la clara. Regla: **o datos reales, o un esquema sin cifras**; nada inventado.
+El texto se rasteriza con las TTF de `src/covers/fonts/` (no hay fuentes del sistema), y conviene
+revisarlo también a 360 px de ancho, que es como se ve en el móvil.
+
+### Diseño y tema claro / oscuro
+El tema sigue la preferencia del sistema y el visitante puede forzarlo con el botón del menú (se recuerda).
+Todos los colores son tokens de `src/styles/tokens.css`, cada uno con sus dos valores en `light-dark()`:
+en componentes usar siempre `var(--…)`, nunca colores fijos. Cada color tiene un papel:
+
+| Color | Para qué |
+| --- | --- |
+| Espresso (`--brand`) | Marca y títulos. |
+| Teal (`--accent-600`, `--accent-700`) | Solo lo que se puede pulsar. |
+| Teja (`--data`, `--data-ink`) | El dato: gráficos, rótulos y cifras. `--data-ink` es la versión para texto. |
+
+Tamaños de letra, espacios y radios también son tokens (`--fs-…`, `--space-…`, `--radius…`).
+Los chips (`.chip`) y el campo de búsqueda (`SearchField.astro`) están en `global.css`.
 
 ### Analítica (opcional, sin cookies)
 Está desactivada. Para activarla: crear una cuenta gratuita en [GoatCounter](https://www.goatcounter.com),
 y poner el código del sitio en `GOATCOUNTER_CODE` de `src/consts.ts`. Cuenta también las navegaciones internas.
 
 ### Gráficos
-`src/components/IntervalChart.astro` dibuja en SVG (sin JS) un gráfico de puntos con banda; hay un
+`src/components/IntervalChart.astro` dibuja en HTML y CSS (sin JS) un gráfico de puntos con banda; hay un
 ejemplo en `/datos/`. Para gráficos dentro de un artículo nuevo, usar un `.mdx` e importar el componente.
 Los artículos existentes siguen en `.md`. Se probó convertir los cuatro más cargados de fórmulas y HTML
 a `.mdx` y el resultado era idéntico, así que se puede hacer cuando haga falta; conviene convertir solo el
@@ -108,7 +134,7 @@ apuntan a ellas.
 ## SEO
 
 El sitio genera automáticamente sitemap (`/sitemap-index.xml`), `robots.txt`, canonical, Open
-Graph / Twitter Card (imagen 1200×630 a partir del `heroImage`; sin él, `src/assets/brand/og-default.jpg`), JSON-LD (`WebSite` con buscador,
+Graph / Twitter Card (imagen 1200×630: la portada generada o, si no, el `heroImage`; sin ninguna, `src/assets/brand/og-default.jpg`), JSON-LD (`WebSite` con buscador,
 `Organization`, `Person`, `BlogPosting`, `BreadcrumbList`, `DefinedTermSet` en el glosario), RSS (`/rss.xml`) y artículos relacionados.
 
 ### Alta en buscadores (una sola vez, manual)

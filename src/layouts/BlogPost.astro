@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import 'katex/dist/katex.min.css';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import ShareLinks from '../components/ShareLinks.astro';
+import Cover from '../components/Cover.astro';
+import { covers, coverKey, coverSocial } from '../covers';
 import NewsletterCTA from '../components/NewsletterCTA.astro';
 import Icon from '../components/Icon.astro';
 import { getArticles, readingMinutes, neighbors, type Article } from '../lib/articles';
@@ -18,6 +19,8 @@ interface Props {
 const { post, headings = [] } = Astro.props;
 const { title, description, pubDate, updatedDate, category, heroImage, heroAlt } = post.data;
 const articleUrl = SITE_URL + postPath(post);
+const coverId = coverKey(post.id, heroImage, category);
+const ogCover = coverSocial(coverId);
 const catUrl = `${SITE_URL}/articulos/${categorySlug(category)}/`;
 const minutes = readingMinutes(post);
 
@@ -40,6 +43,7 @@ const jsonLd = [
     "@type": "BlogPosting",
     "@id": `${articleUrl}#article`,
     "headline": title,
+    ...(ogCover && { "image": SITE_URL + ogCover }),
     "description": description,
     "datePublished": pubDate.toISOString(),
     "dateModified": (updatedDate ?? pubDate).toISOString(),
@@ -63,17 +67,20 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
+  wide
   title={title}
   description={description}
   image={heroImage}
-  imageAlt={heroAlt || title}
+  ogCover={ogCover}
+  imageAlt={(coverId && covers[coverId]?.alt) || heroAlt || title}
   type="article"
   publishedTime={pubDate}
   modifiedTime={updatedDate ?? pubDate}
   section={category}
   jsonLd={jsonLd}
 >
-  <article>
+  <div class:list={['post', { 'post--toc': showToc }]}>
+  <article class="post-main">
     <header>
       <p class="post-meta">
         <a class="badge" href={`/articulos/${categorySlug(category)}/`}>{category}</a>
@@ -89,9 +96,7 @@ const jsonLd = [
       </p>
       <h1>{title}</h1>
     </header>
-    {heroImage && (
-      <Image class="hero-img" src={heroImage} alt={heroAlt || title} widths={[480, 760, 1080]} sizes="(max-width: 760px) 100vw, 760px" loading="eager" fetchpriority="high" />
-    )}
+    <Cover slug={post.id} image={heroImage} category={category} alt={heroAlt || title} class="hero-img" sizes="(max-width: 660px) 100vw, 608px" eager />
 
     {showToc && (
       <details class="post-toc">
@@ -109,6 +114,18 @@ const jsonLd = [
     <ShareLinks url={articleUrl} title={title} />
   </article>
 
+  {showToc && (
+    <aside class="post-side">
+      <nav aria-label="En este artículo">
+        <p class="eyebrow">En este artículo</p>
+        <ol>
+          {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+  )}
+
+  <div class="post-after">
   <NewsletterCTA />
 
   {(prev || next) && (
@@ -132,37 +149,59 @@ const jsonLd = [
     <aside class="related" aria-labelledby="related-title">
       <h2 id="related-title">Sigue leyendo</h2>
       <ul class="post-list">
-        {related.map((p) => <PostCard post={p} />)}
+        {related.map((p) => <PostCard post={p} level={3} />)}
       </ul>
     </aside>
   )}
+  </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .meta-sep { color: var(--line); }
+  /* Columna de lectura de unos 70 caracteres; el índice, al lado cuando cabe. */
+  .post { display: grid; grid-template-columns: minmax(0, 38rem); justify-content: center; padding-top: var(--space-5); }
+  .post-side { display: none; }
+  .meta-sep { color: var(--ink-soft); }
   .read-time { display: inline-flex; align-items: center; gap: .3rem; }
 
+  /* Figuras, gráficos y tablas pueden sobresalir de la columna: se leen mejor grandes. */
+  @media (min-width: 780px) {
+    .post-main :global(.prose > :is(p:has(> img), figure, table, .interval-chart)) { margin-inline: -3rem; }
+    .post-main :global(.prose > table) { width: calc(100% + 6rem); }
+  }
+
   .post-toc {
-    margin: 1.2rem 0 1.6rem;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    padding: .8rem 1rem; background: var(--surface);
+    margin: var(--space-4) 0 var(--space-5);
+    border-block: 1px solid var(--line);
+    padding-block: var(--space-3);
   }
   .post-toc summary { cursor: pointer; font-weight: 600; font-family: var(--font-display); color: var(--brand); }
-  .post-toc[open] summary { margin-bottom: .5rem; }
-  .post-toc ol { margin: 0; padding-left: 1.3rem; font-size: .95rem; line-height: 1.7; }
+  .post-toc[open] summary { margin-bottom: var(--space-2); }
+  .post-toc ol { margin: 0; padding-left: 1.3rem; font-size: var(--fs-base); line-height: 1.7; }
 
-  .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
-  .post-nav-item {
-    display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.2rem;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    text-decoration: none; transition: border-color .15s;
+  @media (min-width: 1080px) {
+    .post--toc { grid-template-columns: minmax(0, 38rem) 14rem; column-gap: var(--space-8); }
+    .post-toc { display: none; }
+    .post-side { display: block; grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 5rem; }
+    .post-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.45; }
+    .post-side a { display: block; padding: var(--space-2) 0 var(--space-2) var(--space-4); color: var(--ink-soft); text-decoration: none; }
+    .post-side a:hover { color: var(--brand); box-shadow: inset 2px 0 var(--data); }
   }
-  .post-nav-item:hover { border-color: var(--brand); }
+
+  .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: 0 0 var(--space-6); }
+  .post-nav-item {
+    display: flex; flex-direction: column; gap: .25rem; padding-top: var(--space-3);
+    border-top: 1px solid var(--brand); text-decoration: none;
+  }
+  .post-nav-item:hover .post-nav-title { color: var(--accent-600); }
   .post-nav-next { text-align: right; grid-column: 2; }
-  .post-nav-dir { font-family: var(--font-display); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-600); }
+  .post-nav-dir { font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--data-ink); }
   .post-nav-title { font-family: var(--font-display); font-weight: 600; color: var(--brand); line-height: 1.3; }
+  .related .post-list { margin-top: var(--space-4); }
+  .related :global(.post-card) { grid-template-columns: 180px 1fr; }
   @media (max-width: 620px) {
     .post-nav { grid-template-columns: 1fr; }
     .post-nav-next { grid-column: 1; text-align: left; }
+    .related :global(.post-card) { grid-template-columns: 1fr; }
   }
 </style>

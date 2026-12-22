@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import ArticleList from '../../components/ArticleList.astro';
 import CategoryFilters from '../../components/CategoryFilters.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { categorySlug } from '../../lib/urls';
 import { getArticles } from '../../lib/articles';
 
@@ -24,17 +25,9 @@ const { category, posts } = Astro.props;
   title={category}
   description={`Entradas de la categoría ${category} en Basketmática.`}
 >
-  <section class="articles-header">
-    <p class="post-meta"><a href="/articulos/">Artículos</a> / {category}</p>
-    <h1>{category}</h1>
-    <p class="intro">{posts.length} {posts.length === 1 ? 'entrada' : 'entradas'}.</p>
+  <PageHeader title={category} eyebrow="Artículos">
+    <p>{posts.length} {posts.length === 1 ? 'entrada' : 'entradas'}.</p>
     <CategoryFilters current={category} />
-  </section>
-  <ul class="post-list">
-    {posts.map((post) => <PostCard post={post} />)}
-  </ul>
+  </PageHeader>
+  <ArticleList posts={posts} />
 </BaseLayout>
-
-<style>
-  .articles-header { padding-block: 2rem 1rem; }
-</style>

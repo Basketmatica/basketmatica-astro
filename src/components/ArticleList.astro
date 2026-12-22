@@ -1,0 +1,15 @@
+---
+// Listado de artículos: el más reciente destacado y el resto en filas.
+import ArticleCard from './ArticleCard.astro';
+import PostCard from './PostCard.astro';
+import type { Article } from '../lib/articles';
+
+interface Props {
+  posts: Article[];
+}
+const [first, ...rest] = Astro.props.posts;
+---
+{first && <ArticleCard post={first} featured wide />}
+<ul class="post-list">
+  {rest.map((post) => <PostCard post={post} />)}
+</ul>

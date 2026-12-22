@@ -1,7 +1,9 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SearchField from '../components/SearchField.astro';
+import { covers, coverSocial } from '../covers';
 import { getGlossaryTerms } from '../lib/glosario';
 import { SITE_URL } from '../consts';
 import 'katex/dist/katex.min.css';
@@ -12,7 +14,7 @@ if (!entry) throw new Error('Falta src/content/pages/glosario.md');
 const { Content } = await render(entry);
 // Índice y datos estructurados salen de los encabezados de métrica (h4): no pueden desincronizarse.
 const terms = await getGlossaryTerms();
-const { title, description, heroImage, heroAlt } = entry.data;
+const { title, description } = entry.data;
 
 const jsonLd = [
   {
@@ -34,81 +36,103 @@ const jsonLd = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} image={heroImage} imageAlt={heroAlt || undefined} jsonLd={jsonLd}>
+<BaseLayout wide title={title} description={description} ogCover={coverSocial('glosario')} imageAlt={covers.glosario?.alt} jsonLd={jsonLd}>
   <article class="glosario">
-    {heroImage && (
-      <Image
-        class="hero-img"
-        src={heroImage}
-        alt={heroAlt || title}
-        widths={[480, 760, 1080]}
-        sizes="(max-width: 760px) 100vw, 760px"
-        loading="eager"
-      />
-    )}
+    <PageHeader title={title} cover="glosario">
+      <p>{terms.length} métricas de baloncesto con su definición, su fórmula y para qué sirven.</p>
+    </PageHeader>
 
-    <h1>{title}</h1>
+    <div class="glosario-grid">
+      <nav id="glosario-index" class="term-index" aria-label="Índice del glosario">
+        <SearchField id="glosario-search" label="Buscar métrica en el glosario" placeholder="Métrica o sigla…" />
+        <div class="term-panel">
+          <ol id="glosario-list">
+            {terms.map((t) => (
+              <li data-q={`${t.heading} ${t.definition}`.toLowerCase()}><a href={`#${t.slug}`}>{t.heading}</a></li>
+            ))}
+          </ol>
+          <p id="glosario-empty" class="term-empty" hidden>Ninguna métrica coincide.</p>
+        </div>
+      </nav>
 
-    <label class="toc-search">
-      <span class="sr-only">Buscar métrica en el glosario</span>
-      <input id="glosario-search" type="search" placeholder="Buscar métrica o sigla…" autocomplete="off" />
-    </label>
-
-    <details class="toc" id="glosario-toc">
-      <summary>ÍNDICE DEL GLOSARIO ({terms.length} métricas)</summary>
-      <ol id="glosario-list">
-        {terms.map((t) => (
-          <li data-q={`${t.heading} ${t.definition}`.toLowerCase()}><a href={`#${t.slug}`}>{t.heading}</a></li>
-        ))}
-      </ol>
-      <p id="glosario-empty" class="toc-empty" hidden>Ninguna métrica coincide.</p>
-    </details>
-
-    <div class="prose">
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 </BaseLayout>
 
 <style>
-  .glosario { max-width: 760px; margin-inline: auto; }
-  .glosario h1 { margin-top: 1.2rem; }
+  .glosario-grid { display: grid; grid-template-columns: minmax(0, 38rem); justify-content: center; }
 
-  /* Nombre de cada métrica: más grande y separado para diferenciarlo bien de
-     definición/fórmula/etc. Se usa :global porque el contenido viene de <Content />. */
+  /* Nombre de cada métrica: separado para distinguirlo bien de definición, fórmula, etc.
+     Se usa :global porque el contenido viene de <Content />. */
   .glosario :global(.prose h4) {
-    font-size: 1.45rem;
-    margin-top: 2.4rem;
-    padding-top: 1.4rem;
+    font-size: var(--fs-xl);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
     border-top: 1px solid var(--line);
+    scroll-margin-top: 8.5rem;
   }
-  .toc {
-    margin: 1.2rem 0;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    padding: .8rem 1rem; background: var(--surface);
+
+  /* Móvil: buscador fijo bajo la cabecera; el índice se despliega al tocarlo. */
+  .term-index { position: sticky; top: 3.7rem; z-index: 40; background: var(--bg); padding-block: var(--space-2); }
+  .term-panel {
+    display: none; position: absolute; left: 0; right: 0; max-height: 55vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
   }
-  .toc summary { cursor: pointer; font-weight: 600; font-family: var(--font-display); }
-  .toc[open] summary { margin-bottom: .6rem; }
-  .toc ol { columns: 2 260px; column-gap: 2rem; padding-left: 1.4rem; }
-  .toc li[hidden] { display: none; }
-  .toc-search { display: block; margin: 1rem 0 0; }
-  .toc-search input {
-    width: 100%; padding: .5rem .8rem; font: inherit; font-size: .95rem;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+  .term-index:global(.open) .term-panel { display: block; }
+  ol { list-style: none; margin: 0; padding: var(--space-2) 0; font-size: var(--fs-sm); line-height: 1.4; }
+  li[hidden] { display: none; }
+  li a { display: block; padding: var(--space-2) var(--space-3); color: var(--ink-soft); text-decoration: none; }
+  li a:hover { color: var(--brand); box-shadow: inset 2px 0 var(--data); }
+  .term-empty { color: var(--ink-soft); font-size: var(--fs-sm); margin: 0; padding: var(--space-3); }
+
+  @media (min-width: 980px) {
+    .glosario-grid { grid-template-columns: 16rem minmax(0, 38rem); column-gap: var(--space-8); justify-content: space-between; }
+    .glosario :global(.prose h4) { scroll-margin-top: 5rem; }
+    .term-index {
+      top: 5rem; align-self: start; max-height: calc(100vh - 6rem);
+      display: flex; flex-direction: column; gap: var(--space-3); padding: 0; background: none;
+    }
+    .term-panel {
+      display: block; position: static; max-height: none; min-height: 0; overflow-y: auto;
+      background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none;
+    }
   }
-  .toc-search input:focus-visible { outline: 2px solid var(--accent); border-color: var(--accent); }
-  .toc-empty { color: var(--ink-soft); font-size: .95rem; margin: .5rem 0 0; }
 </style>
 
 <script>
   // Filtra el índice por nombre, sigla o definición. Se re-enlaza en cada navegación (ClientRouter).
+  const closeIndex = () => document.getElementById('glosario-index')?.classList.remove('open');
+
+  // En móvil el índice se cierra al tocar fuera.
+  document.addEventListener('pointerdown', (e) => {
+    if (!(e.target as Element).closest('#glosario-index')) closeIndex();
+  });
+
   document.addEventListener('astro:page-load', () => {
+    const nav = document.getElementById('glosario-index');
     const input = document.getElementById('glosario-search') as HTMLInputElement | null;
-    const toc = document.getElementById('glosario-toc') as HTMLDetailsElement | null;
     const items = document.querySelectorAll<HTMLLIElement>('#glosario-list li');
     const empty = document.getElementById('glosario-empty');
-    if (!input || !toc) return;
+    if (!nav || !input) return;
+
+    const open = () => nav.classList.add('open');
+    input.addEventListener('focus', open);
+    input.addEventListener('click', open);
+    nav.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) { closeIndex(); input.blur(); }
+    });
+    nav.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeIndex(); input.blur(); }
+    });
+    nav.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !nav.contains(e.relatedTarget as Node)) closeIndex();
+    });
+
     input.addEventListener('input', () => {
+      open();
       const q = input.value.toLowerCase().trim();
       let n = 0;
       items.forEach((li) => {
@@ -116,7 +140,6 @@ const jsonLd = [
         li.hidden = !show;
         if (show) n++;
       });
-      if (q) toc.open = true;
       if (empty) empty.hidden = n > 0;
     });
   });

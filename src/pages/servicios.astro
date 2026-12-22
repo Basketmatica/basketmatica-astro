@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
+import Cover from '../components/Cover.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { getArticles } from '../lib/articles';
 import { postPath } from '../lib/urls';
 import { CONTACT_EMAIL, SOCIAL } from '../consts';
@@ -27,10 +30,12 @@ const services: { icon: IconName; title: string; desc: string }[] = [
 ];
 
 const articles = await getArticles();
+const article = (id: string) => postPath(articles.find((a) => a.id === id)!);
+const EXAMPLE = '/files/campazzo-report-acb-2.pdf';
 const work = [
-  { icon: 'ball' as IconName, title: 'Generador de Reportes ACB', text: 'Scouting report en PDF para cualquier jugador de la Liga Endesa: datos de acb.com y redacción asistida por IA bajo reglas.', href: '/herramientas/generador-reportes-acb/', cta: 'Probar la herramienta' },
-  { icon: 'clipboardcheck' as IconName, title: 'Informe de ejemplo', text: 'Así queda un informe real, el de Facundo Campazzo: percentiles frente a la liga, lectura de scouting, perfil de tiro, trayectoria y perfiles parecidos.', href: '/files/campazzo-report-acb-2.pdf', cta: 'Descargar el PDF', download: true },
-  { icon: 'chart' as IconName, title: 'Expectativa pitagórica en la ACB', text: 'Ocho temporadas, un exponente propio para la liga y 99 pares de temporadas para separar suerte de habilidad.', href: postPath(articles.find((a) => a.id === 'expectativa-pitagorica-acb')!), cta: 'Leer el análisis' },
+  { cover: 'generador-reportes-acb', title: 'Generador de Reportes ACB', text: 'Scouting report en PDF para cualquier jugador de la Liga Endesa: datos de acb.com y redacción asistida por IA bajo reglas.', href: '/herramientas/generador-reportes-acb/', cta: 'Probar la herramienta' },
+  { cover: 'rapm-acb', title: 'RAPM de la ACB', text: 'El +/- de cada jugador ajustado por quién le acompaña y contra quién juega, con su intervalo.', href: article('rapm-acb'), cta: 'Leer el análisis' },
+  { cover: 'expectativa-pitagorica-acb', title: 'Expectativa pitagórica en la ACB', text: 'Ocho temporadas, un exponente propio para la liga y 99 pares de temporadas para separar suerte de habilidad.', href: article('expectativa-pitagorica-acb'), cta: 'Leer el análisis' },
 ];
 
 const steps = [
@@ -47,75 +52,79 @@ const forWho: { icon: IconName; label: string }[] = [
   { icon: 'newspaper', label: 'Medios y periodistas que necesitan datos rigurosos' },
 ];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout wide title={title} description={description}>
   <article class="servicios">
 
-    <!-- Header -->
-    <section class="srv-hero">
-      <p class="eyebrow">Análisis profesional · Basketmática</p>
-      <h1>Decisiones basadas en evidencia</h1>
-      <p class="srv-sub">
+    <PageHeader title="Decisiones basadas en evidencia" eyebrow="Análisis profesional · Basketmática" cover="generador-reportes-acb">
+      <p>
         Trabajo con clubes y cuerpos técnicos que no tienen departamento de datos.
         No os doy más números: os explico qué dicen los vuestros y qué podéis hacer con ellos.
       </p>
-    </section>
+      <div class="actions">
+        <a class="btn-primary" href="#contacto">Pedir informe de muestra</a>
+        <a class="btn-outline" href={EXAMPLE} download>Ver un informe de ejemplo</a>
+      </div>
+    </PageHeader>
 
-    <!-- Servicios -->
-    <section class="srv-services">
-      <h2>Qué ofrezco</h2>
-      <div class="srv-grid">
+    <section aria-labelledby="h-offer">
+      <SectionHeader id="h-offer" title="Qué ofrezco" />
+      <div class="cols">
         {services.map((s) => (
-          <div class="srv-card">
-            <span class="srv-icon" aria-hidden="true"><Icon name={s.icon} size={30} /></span>
-            <h3 class="srv-title">{s.title}</h3>
-            <p class="srv-desc">{s.desc}</p>
+          <div>
+            <span class="srv-icon"><Icon name={s.icon} size={28} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- Para quién -->
-    <section class="srv-for">
-      <h2>¿Para quién?</h2>
-      <ul class="srv-for-list">
-        {forWho.map(({ icon, label }) => (
-          <li><Icon name={icon} size={22} /> {label}</li>
-        ))}
-      </ul>
-    </section>
-
-    <!-- Trabajo reciente -->
-    <section class="srv-work">
-      <h2>Trabajo reciente</h2>
-      <div class="srv-grid">
-        {work.map((w) => (
-          <a class="srv-card srv-card-link" href={w.href} {...(w.download ? { download: true } : {})}>
-            <span class="srv-icon" aria-hidden="true"><Icon name={w.icon} size={28} /></span>
-            <h3 class="srv-title">{w.title}</h3>
-            <p class="srv-desc">{w.text}</p>
-            <span class="srv-more">{w.cta} <Icon name="arrow" size={15} /></span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- Cómo trabajo -->
-    <section class="srv-process">
-      <h2>Cómo trabajo</h2>
-      <ol class="srv-steps">
+    <section aria-labelledby="h-process">
+      <SectionHeader id="h-process" title="Cómo trabajo" />
+      <ol class="steps">
         {steps.map((p) => (
-          <li><span class="step-n">{p.n}</span><div><h3 class="srv-title">{p.title}</h3><p class="srv-desc">{p.text}</p></div></li>
+          <li>
+            <span class="step-n" aria-hidden="true">{p.n}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
         ))}
       </ol>
     </section>
 
-    <!-- CTA -->
-    <section class="srv-cta">
-      <h2>Hablemos</h2>
-      <p>
-        Si queréis el informe de muestra de vuestro equipo o tenéis una pregunta concreta,
-        escribidme. La primera conversación no tiene coste.
-      </p>
+    <section aria-labelledby="h-for">
+      <SectionHeader id="h-for" title="¿Para quién?" />
+      <ul class="for">
+        {forWho.map(({ icon, label }) => (
+          <li><Icon name={icon} size={22} /> <span>{label}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-work">
+      <SectionHeader id="h-work" title="Trabajo reciente" />
+      <div class="cols">
+        {work.map((w) => (
+          <div class="work">
+            <Cover slug={w.cover} alt="" sizes="(max-width: 860px) 100vw, 340px" />
+            <h3><a href={w.href}>{w.title}</a></h3>
+            <p>{w.text}</p>
+            <span class="more" aria-hidden="true">{w.cta} <Icon name="arrow" size={15} /></span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="srv-cta" id="contacto" aria-labelledby="h-contact">
+      <div>
+        <h2 id="h-contact">Hablemos</h2>
+        <p>
+          Si queréis el informe de muestra de vuestro equipo o tenéis una pregunta concreta,
+          escribidme. La primera conversación no tiene coste.
+        </p>
+        <p class="srv-cta-note">También podéis ver mi trabajo y mi método en <a href="/articulos/">los artículos del blog</a>.</p>
+      </div>
       <form id="contact-form" class="srv-form" action={`mailto:${CONTACT_EMAIL}`} method="get">
         <div class="srv-form-row">
           <label>Nombre<input name="nombre" required autocomplete="name" /></label>
@@ -139,117 +148,71 @@ const forWho: { icon: IconName; label: string }[] = [
         </div>
         <p class="srv-form-note">Se abrirá el programa de correo con el mensaje listo para enviar a {CONTACT_EMAIL}. No se guarda nada en esta web.</p>
       </form>
-      <p class="srv-cta-note">También podéis ver mi trabajo y mi método en <a href="/articulos/">los artículos del blog</a>.</p>
     </section>
 
   </article>
 </BaseLayout>
 
 <style>
-  .servicios { max-width: 760px; margin-inline: auto; padding-block: 1rem 3rem; }
+  section + section { margin-top: var(--space-8); }
+  h3 { font-size: var(--fs-lg); margin: var(--space-3) 0 var(--space-2); }
+  .cols p, .steps p { margin: 0; color: var(--ink-soft); font-size: var(--fs-base); line-height: 1.6; }
 
-  /* Hero */
-  .srv-hero { margin-bottom: 3rem; }
-  .srv-hero .eyebrow { margin-bottom: .8rem; }
-  .srv-hero h1 { margin: 0 0 .8rem; }
-  .srv-sub {
-    font-size: 1.1rem;
-    color: var(--ink-soft);
-    line-height: 1.65;
-    margin: 0;
-    max-width: 600px;
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .srv-icon { display: block; line-height: 0; color: var(--data-ink); }
+
+  .work { position: relative; }
+  .work :global(.cover) { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  .work h3 a { color: var(--brand); text-decoration: none; }
+  .work h3 a::after { content: ''; position: absolute; inset: 0; }
+  .work:hover h3 a { color: var(--accent-600); }
+  .more {
+    display: inline-flex; align-items: center; gap: .3rem; margin-top: var(--space-3);
+    font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 600; color: var(--accent-600);
   }
 
-  /* Services grid */
-  .srv-services { margin-bottom: 3rem; }
-  .srv-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.2rem;
-    margin-top: 1.2rem;
-  }
-  .srv-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.25rem;
-    box-shadow: var(--shadow);
-  }
-  .srv-icon { display: block; margin-bottom: .8rem; line-height: 0; color: var(--accent-600); }
-  .srv-title { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--brand); }
-  .srv-desc { font-size: .93rem; color: var(--ink-soft); line-height: 1.6; margin: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .step-n { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-xl); color: var(--data-ink); }
 
-  .srv-work, .srv-process { margin-bottom: 3rem; }
-  .srv-card-link { display: block; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
-  .srv-card-link:hover { border-color: var(--brand); box-shadow: var(--shadow-hover); }
-  .srv-more { display: inline-flex; align-items: center; gap: .3rem; margin-top: .8rem; font-family: var(--font-display); font-size: .88rem; font-weight: 600; color: var(--accent-600); }
-  .srv-steps { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 1rem; }
-  .srv-steps li { display: flex; gap: 1rem; align-items: flex-start; }
-  .step-n {
-    flex-shrink: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
-    background: var(--brand); color: var(--on-brand); font-family: var(--font-mono); font-weight: 600;
-  }
-  .srv-steps .srv-title { margin: 0 0 .15rem; }
+  .for { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+  .for li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--fs-base); line-height: 1.5; }
+  .for :global(.icon) { color: var(--data-ink); margin-top: .1rem; }
 
-  /* Formulario (sobre fondo oscuro "court") */
-  .srv-form { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
-  .srv-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .srv-form label { display: grid; gap: .35rem; font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--court-ink); }
-  .srv-form input:not([type="hidden"]), .srv-form select, .srv-form textarea {
-    font: inherit; font-size: 1rem; padding: .6rem .8rem; border-radius: 8px;
-    border: 1px solid #5a4a36; background: #1b140d; color: var(--court-ink);
-  }
-  .srv-form input:focus-visible, .srv-form select:focus-visible, .srv-form textarea:focus-visible { outline: 2px solid var(--accent); border-color: var(--accent); }
-  .srv-form-note { font-size: .82rem; opacity: .7; margin: 0; }
-  @media (max-width: 560px) { .srv-form-row { grid-template-columns: 1fr; } }
-
-  /* For whom */
-  .srv-for { margin-bottom: 3rem; }
-  .srv-for-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: .7rem;
-  }
-  .srv-for-list li {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    font-size: 1rem;
-    color: var(--ink);
-    padding: .7rem 1rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .srv-for-list li :global(.icon) { color: var(--accent-600); }
-
-  /* CTA */
+  /* Contacto (sobre fondo oscuro "court") */
   .srv-cta {
-    background: var(--court);
-    border-radius: var(--radius);
-    padding: 2.5rem 2rem;
-    color: var(--court-ink);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-7);
+    background: var(--court); color: var(--court-ink); border-radius: var(--radius); padding: var(--space-7);
+    scroll-margin-top: 5rem;
   }
-  .srv-cta h2 { color: #fff; margin-top: 0; }
-  .srv-cta p { color: var(--court-ink); opacity: .85; line-height: 1.65; margin: 0 0 1.5rem; }
-  .srv-cta-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-
-  .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
+  .srv-cta h2 { color: var(--court-ink); margin-top: 0; }
+  .srv-cta p { margin: 0 0 var(--space-4); }
+  .srv-form { display: grid; gap: var(--space-4); align-content: start; }
+  .srv-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .srv-form label { display: grid; gap: .35rem; font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 600; }
+  .srv-form input:not([type="hidden"]), .srv-form select, .srv-form textarea {
+    width: 100%; min-width: 0; font: inherit; font-family: var(--font-body); font-size: var(--fs-base); font-weight: 400; padding: .6rem .8rem;
+    border-radius: var(--radius-sm); border: 1px solid var(--court-ink-soft); background: var(--court-soft); color: var(--court-ink);
   }
-  .btn-primary:hover { background: var(--accent-600); border-color: var(--accent-600); color: var(--on-accent); }
+  .srv-form input:focus-visible, .srv-form select:focus-visible, .srv-form textarea:focus-visible { outline: 2px solid var(--court-accent); border-color: var(--court-accent); }
+  .srv-cta-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  /* Sobre el fondo oscuro, los botones usan los colores de "court" en los dos temas. */
+  .srv-cta .btn-primary { background: var(--court-accent); border-color: var(--court-accent); color: var(--court); }
+  .srv-cta .btn-primary:hover { background: var(--court-ink); border-color: var(--court-ink); }
+  .srv-cta .btn-outline { border-color: var(--court-ink); color: var(--court-ink); }
+  .srv-cta .btn-outline:hover { background: var(--court-ink); color: var(--court); }
+  .srv-form-note, .srv-cta-note { font-size: var(--fs-xs); color: var(--court-ink-soft); }
+  .srv-form-note { margin: 0 !important; }
+  .srv-cta-note a { color: var(--court-accent); }
+  .srv-cta-note a:hover { color: var(--court-ink); }
 
-  .btn-outline { border-color: var(--court-ink); color: var(--court-ink); }
-  .btn-outline:hover { background: var(--court-ink); color: var(--court); }
-
-  .srv-cta-note { font-size: .88rem; color: var(--court-ink); opacity: .7; margin: 0; }
-  .srv-cta-note a { color: var(--accent); }
-  .srv-cta-note a:hover { color: #fff; }
+  @media (max-width: 860px) {
+    .cols, .srv-cta { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .srv-cta { padding: var(--space-6) var(--space-5); }
+  }
+  @media (max-width: 560px) {
+    .steps, .for, .srv-form-row { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 
 <script>

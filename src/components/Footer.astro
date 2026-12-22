@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import fullLogo from '../assets/brand/logo-completo.png';
 import { SITE_TITLE, CONTACT_EMAIL, SOCIAL, NEWSLETTER_URL } from '../consts';
 const year = new Date().getFullYear();
 
@@ -21,7 +22,7 @@ const project = [
   <div class="container container-wide">
     <div class="footer-grid">
       <div class="footer-about">
-        <p class="footer-brand">{SITE_TITLE}</p>
+        <span class="footer-logo" style={`--mark: url(${fullLogo.src})`} role="img" aria-label={SITE_TITLE}></span>
         <p>Análisis de datos aplicado al baloncesto: artículos, herramientas y métricas explicadas en español.</p>
       </div>
 
@@ -60,16 +61,19 @@ const project = [
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
     gap: 2rem;
   }
-  .footer-brand { font-family: var(--font-display); font-weight: 700; color: var(--brand); font-size: 1.1rem; margin: 0 0 .4rem; }
+  .footer-logo {
+    display: block; width: 8rem; aspect-ratio: 196 / 151; margin-bottom: var(--space-3); background: var(--brand);
+    -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat;
+  }
   .footer-about p { margin: 0; max-width: 30ch; line-height: 1.55; }
   .footer-title {
-    font-family: var(--font-display); font-size: .72rem; font-weight: 700;
+    font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700;
     letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin: 0 0 .7rem;
   }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   a { color: var(--ink-soft); text-decoration: none; }
   a:hover { color: var(--brand); text-decoration: underline; }
-  .footer-legal { margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .82rem; }
+  .footer-legal { margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); }
 
   @media (max-width: 760px) {
     .footer-grid { grid-template-columns: 1fr 1fr; }

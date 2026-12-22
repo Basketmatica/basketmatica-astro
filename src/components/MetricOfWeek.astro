@@ -9,65 +9,35 @@ interface Props {
 
 const { name, acronym, definition, href } = Astro.props;
 ---
-<section class="metric-week">
-  <p class="metric-eyebrow">Métrica de la semana</p>
-  <p class="metric-name">{name}</p>
-  {acronym && <p class="metric-acronym">{acronym}</p>}
-  <p class="metric-context">{definition}</p>
-  {href && <a class="metric-link" href={href}>Ver en el glosario →</a>}
+<section class="metric-week" aria-labelledby="metric-name">
+  <div>
+    <p class="metric-eyebrow">Métrica de la semana</p>
+    <h2 id="metric-name" class="metric-name">{name}</h2>
+    {acronym && <p class="metric-acronym">{acronym}</p>}
+  </div>
+  <div>
+    <p class="metric-context">{definition}</p>
+    {href && <a class="metric-link" href={href}>Ver en el glosario <span aria-hidden="true">→</span></a>}
+  </div>
 </section>
 
 <style>
   .metric-week {
-    background: var(--court);
-    color: var(--court-ink);
-    border-radius: var(--radius);
-    padding: 3.5rem 2rem;
-    text-align: center;
-    margin: 3rem 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-7); align-items: center;
+    background: var(--court); color: var(--court-ink); border-radius: var(--radius);
+    padding: var(--space-7); margin-block: var(--space-8);
   }
-
   .metric-eyebrow {
-    font-family: var(--font-display);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 1.4rem;
+    font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--court-data); margin: 0 0 var(--space-3);
   }
+  .metric-name { color: var(--court-ink); font-size: var(--fs-xl); margin: 0; }
+  .metric-acronym { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--court-ink-soft); margin: var(--space-2) 0 0; }
+  .metric-context { margin: 0 0 var(--space-4); font-size: var(--fs-base); }
+  .metric-link { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); color: var(--court-accent); text-decoration: none; }
+  .metric-link:hover { color: var(--court-ink); text-decoration: underline; }
 
-  .metric-name {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.1rem);
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.1;
-    margin: 0 0 .5rem;
-  }
-
-  .metric-acronym {
-    font-family: var(--font-mono);
-    font-size: .95rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 1.2rem;
-  }
-
-  .metric-link {
-    display: inline-block; margin-top: 1.4rem;
-    font-family: var(--font-display); font-weight: 600; font-size: .92rem;
-    color: #7FE0C6; text-decoration: none;
-  }
-  .metric-link:hover { color: #fff; text-decoration: underline; }
-
-  .metric-context {
-    color: var(--court-ink);
-    font-size: 1rem;
-    line-height: 1.65;
-    max-width: 560px;
-    margin: 0 auto;
-    opacity: .85;
+  @media (max-width: 720px) {
+    .metric-week { grid-template-columns: 1fr; padding: var(--space-6) var(--space-5); margin-block: var(--space-7); }
   }
 </style>

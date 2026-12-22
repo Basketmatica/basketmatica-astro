@@ -1,114 +1,84 @@
-/* Design tokens — identidad Basketmática (híbrido editorial-data).
-   Base clara y cálida; marrón espresso estructural; superficies "court" oscuras.
-   El tema oscuro sigue la preferencia del sistema y se puede forzar con
-   <html data-theme="light|dark"> (selector de tema del menú). */
+/* Design tokens — identidad Basketmática.
+   Papel crema y espresso, con dos colores que tienen un papel fijo:
+     teal = lo que se pulsa (enlaces y botones)
+     teja = el dato (la misma de los charts de basketmatica-core)
+   Cada color declara sus dos valores con light-dark(claro, oscuro). El tema sigue la preferencia
+   del sistema y se puede forzar con <html data-theme="light|dark"> (selector del menú).
+   Las fuentes (--font-display, --font-body, --font-mono) las define astro.config.mjs. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* Neutros cálidos (base clara) */
-  --bg:          #F4EFE5;  /* fondo papel/crema */
-  --surface:     #FBF8F0;  /* tarjetas y superficies elevadas */
-  --line:        #E2D8C4;  /* bordes y separadores sutiles */
-  --ink:         #221A10;  /* texto principal (negro cálido, NO #000) */
-  --ink-soft:    #6E5E46;  /* texto secundario / metadatos */
+  /* Neutros cálidos */
+  --bg:       light-dark(#F4EFE5, #16110B);  /* papel */
+  --surface:  light-dark(#FBF8F0, #201912);  /* superficies elevadas */
+  --line:     light-dark(#E2D8C4, #3A2F22);  /* separadores */
+  --field-line: light-dark(#94846A, #7E6D55);  /* borde de campos de formulario (≥3:1) */
+  --ink:      light-dark(#221A10, #EFE8DA);  /* texto (negro cálido, nunca #000) */
+  --ink-soft: light-dark(#6E5E46, #B9AA90);  /* texto secundario */
 
   /* Marca */
-  --brand:       #583C14;  /* espresso del logo: identidad, titulares */
-  --brand-600:   #6F4F22;  /* variante: hover sobre relleno de marca */
-  --on-brand:    #FFFFFF;  /* texto sobre relleno de marca */
+  --brand:     light-dark(#583C14, #E6C48C);  /* espresso del logo: identidad y titulares */
+  --on-brand:  light-dark(#FFFFFF, #1B140D);
 
-  /* Superficies oscuras "court" (paneles data) */
-  --court:       #1B140D;  /* fondo oscuro principal */
-  --court-soft:  #2A2018;  /* paneles oscuros secundarios */
-  --court-ink:   #EFE8DA;  /* texto sobre fondo oscuro */
+  /* Teal: lo que se pulsa */
+  --accent:     light-dark(#1F8A74, #2FB59A);  /* bordes y foco; no para texto */
+  --accent-600: light-dark(#176B5A, #4FCFB3);  /* texto de enlace y relleno de botón */
+  --accent-700: light-dark(#0F5345, #7FE0C6);  /* hover */
+  --on-accent:  light-dark(#FFFFFF, #06211B);
 
-  /* Acento (datos, CTAs, enlaces) */
-  --accent:      #1F8A74;  /* teal: rellenos de botón, highlights de datos */
-  --accent-600:  #176B5A;  /* texto-enlace y hover (cumple AA sobre crema) */
-  --on-accent:   #FFFFFF;
+  /* Teja: el dato */
+  --data:       light-dark(#C8853A, #D9974A);  /* rellenos: barras, puntos, subrayados */
+  --data-ink:   light-dark(#8E5C25, #E0A45C);  /* texto */
+  --data-muted: light-dark(#C9BCA3, #5E5444);  /* el resto de la serie */
 
-  /* Spot — uso MUY puntual: "nuevo", "en directo", energía */
-  --spot:        #E8772E;  /* naranja balón */
+  /* Paneles oscuros «court» (iguales en los dos temas) */
+  --court:          light-dark(#1B140D, #0E0A06);
+  --court-soft:     light-dark(#2A2018, #1B140D);
+  --court-line:     #4A3D2C;
+  --court-ink:      #EFE8DA;
+  --court-ink-soft: #B9AA90;
+  --court-accent:   #4FCFB3;
+  --court-data:     #E0A45C;
 
   /* Estados (etiquetas) */
-  --ok-bg:       #D4F0E8;  --ok-ink:   #176B5A;
-  --warn-bg:     #FEF3C7;  --warn-ink: #92400E;
+  --ok-bg:   light-dark(#D4F0E8, #12372E);  --ok-ink:   light-dark(#176B5A, #7FE0C6);
+  --warn-bg: light-dark(#FEF3C7, #3A2C0C);  --warn-ink: light-dark(#92400E, #F2C96B);
 
-  /* Cabecera translúcida, logo y sombras */
-  --header-bg:    rgba(244, 239, 229, .85);
-  --logo-filter:  none;
-  --logo-blend:   multiply;
-  --img-filter:   none;
-  --embed-bg:     transparent;   /* panel claro para el formulario de Beehiiv (iframe blanco) */
-  --embed-pad:    0;
+  /* Cabecera translúcida y formulario de Beehiiv (iframe blanco) */
+  --header-bg: light-dark(rgb(244 239 229 / .88), rgb(22 17 11 / .88));
+  --embed-bg:  light-dark(transparent, #FFFFFF);
+  --img-filter: none;
 
-  /* Tipografía */
-  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-body:    'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
-  --font-mono:    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
+  /* Escala tipográfica (7 tamaños) */
+  --fs-xs:   .8rem;
+  --fs-sm:   .9rem;
+  --fs-base: 1.0625rem;
+  --fs-body: 1.125rem;
+  --fs-lg:   1.3rem;
+  --fs-xl:   1.75rem;
+  --fs-2xl:  clamp(2.25rem, 1.25rem + 3.4vw, 3.5rem);
 
-  /* Medidas */
-  --max:         760px;
-  --max-wide:    1080px;
+  /* Escala de espacios */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
 
-  /* Radios y sombra */
-  --radius:       10px;
-  --shadow:       0 1px 2px rgba(34,26,16,.06), 0 6px 24px rgba(34,26,16,.08);
-  --shadow-hover: 0 4px 20px rgba(88,60,20,.14);
+  /* Medidas, radios y sombra (solo para lo que flota) */
+  --max:       760px;
+  --max-wide:  1080px;
+  --radius-sm: 6px;
+  --radius:    12px;
+  --shadow:    0 6px 24px light-dark(rgb(34 26 16 / .10), rgb(0 0 0 / .45));
 }
 
-/* Tema oscuro: mismos nombres, valores cálidos (nunca negro puro ni azulado). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg:          #16110B;
-    --surface:     #201912;
-    --line:        #3A2F22;
-    --ink:         #EFE8DA;
-    --ink-soft:    #B9AA90;
-    --brand:       #E6C48C;
-    --brand-600:   #F2D7A8;
-    --on-brand:    #1B140D;
-    --court:       #0E0A06;
-    --court-soft:  #1B140D;
-    --accent:      #2FB59A;
-    --accent-600:  #4FCFB3;
-    --on-accent:   #06211B;
-    --ok-bg:       #12372E;  --ok-ink:   #7FE0C6;
-    --warn-bg:     #3A2C0C;  --warn-ink: #F2C96B;
-    --header-bg:   rgba(22, 17, 11, .85);
-    --logo-filter: brightness(0) invert(.88) sepia(.25);
-    --logo-blend:  normal;
-    --img-filter:  brightness(.92) contrast(1.02);
-    --embed-bg:    #FFFFFF;
-    --embed-pad:   1.1rem;
-    --shadow:       0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
-    --shadow-hover: 0 4px 22px rgba(0,0,0,.55);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg:          #16110B;
-  --surface:     #201912;
-  --line:        #3A2F22;
-  --ink:         #EFE8DA;
-  --ink-soft:    #B9AA90;
-  --brand:       #E6C48C;
-  --brand-600:   #F2D7A8;
-  --on-brand:    #1B140D;
-  --court:       #0E0A06;
-  --court-soft:  #1B140D;
-  --accent:      #2FB59A;
-  --accent-600:  #4FCFB3;
-  --on-accent:   #06211B;
-  --ok-bg:       #12372E;  --ok-ink:   #7FE0C6;
-  --warn-bg:     #3A2C0C;  --warn-ink: #F2C96B;
-  --header-bg:   rgba(22, 17, 11, .85);
-  --logo-filter: brightness(0) invert(.88) sepia(.25);
-  --logo-blend:  normal;
-  --img-filter:  brightness(.92) contrast(1.02);
-  --embed-bg:    #FFFFFF;
-  --embed-pad:   1.1rem;
-  --shadow:       0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
-  --shadow-hover: 0 4px 22px rgba(0,0,0,.55);
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* light-dark() solo admite colores: el filtro de imagen va aparte. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --img-filter: brightness(.92); } }
+:root[data-theme="dark"] { --img-filter: brightness(.92); }

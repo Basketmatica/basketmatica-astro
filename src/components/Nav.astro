@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoImg from '../assets/brand/logo_basketmatica-sin-fondo.png';
+import logoMark from '../assets/brand/logo-mark.png';
 import Icon from './Icon.astro';
 
 const { pathname } = Astro.url;
@@ -25,7 +24,8 @@ const isActive = (href: string) =>
 <header class="site-header">
   <div class="container container-wide inner">
     <a class="brand" href="/" aria-label="Basketmática — Inicio">
-      <Image src={logoImg} alt="Basketmática" width={48} height={48} densities={[1.5, 2]} loading="eager" />
+      <span class="brand-mark" style={`--mark: url(${logoMark.src})`} aria-hidden="true"></span>
+      <span class="brand-name">Basketmática</span>
     </a>
 
     <div class="header-actions">
@@ -66,6 +66,9 @@ const isActive = (href: string) =>
     const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
+    // El color de la barra del navegador acompaña al tema forzado.
+    document.querySelectorAll('meta[name="theme-color"]')
+      .forEach((m) => m.setAttribute('content', next === 'dark' ? '#16110B' : '#F4EFE5'));
     try { localStorage.setItem('theme', next); } catch {}
   });
 </script>
@@ -93,12 +96,20 @@ const isActive = (href: string) =>
 </script>
 
 <style>
+  .brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; line-height: 1; }
+  .brand-mark {
+    width: 38px; height: 32px; background: var(--brand);
+    -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat;
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); color: var(--brand); letter-spacing: -.02em; }
+  @media (max-width: 360px) { .brand-name { display: none; } }
+
   /* Orden visual en escritorio: logo · menú · acciones (el botón hamburguesa va oculto). */
   .nav { margin-left: auto; order: 1; }
   .header-actions { display: flex; align-items: center; gap: .15rem; order: 2; }
   .icon-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 2.2rem; height: 2.2rem; border-radius: var(--radius);
+    width: 2.2rem; height: 2.2rem; border-radius: var(--radius-sm);
     background: none; border: none; cursor: pointer; color: var(--ink-soft);
     transition: color .15s, background .15s;
   }
@@ -140,7 +151,7 @@ const isActive = (href: string) =>
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 767px) {
+  @media (max-width: 859px) {
     .nav-toggle { display: flex; }
     .nav { margin-left: 0; }
     .header-actions { margin-left: auto; }

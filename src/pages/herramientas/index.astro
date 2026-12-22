@@ -1,34 +1,32 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { herramientas, toolHref } from '../../data/herramientas';
 ---
 <BaseLayout
+  wide
   title="Herramientas"
   description="Herramientas de análisis de baloncesto desarrolladas en Basketmática: generadores de reportes, modelos y más."
 >
-  <section class="tools-header">
-    <h1>Herramientas</h1>
-    <p class="intro">
+  <PageHeader title="Herramientas">
+    <p>
       Aplicaciones y utilidades de análisis construidas sobre datos reales de la NBA y la ACB.
       Cada trimestre se añade una nueva.
     </p>
-  </section>
+  </PageHeader>
 
   <div class="tools-grid">
     {herramientas.map((h) => (
-      <ToolCard title={h.title} description={h.description} status={h.status} href={toolHref(h)} icon={h.icon} />
+      <ToolCard title={h.title} description={h.description} status={h.status} href={toolHref(h)} slug={h.slug} />
     ))}
   </div>
 </BaseLayout>
 
 <style>
-  .tools-header { padding-block: 2rem 1.5rem; }
-
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 3rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+    gap: var(--space-7);
   }
 </style>

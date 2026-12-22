@@ -10,30 +10,22 @@ const enc = encodeURIComponent;
 ---
 <div class="share" data-share-url={url} data-share-title={title}>
   <span class="share-label"><Icon name="share" size={16} /> Compartir</span>
-  <a href={`https://x.com/intent/post?text=${enc(title)}&url=${enc(url)}`} target="_blank" rel="noopener">X</a>
-  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noopener">LinkedIn</a>
-  <a href={`https://wa.me/?text=${enc(title + ' ' + url)}`} target="_blank" rel="noopener">WhatsApp</a>
-  <button type="button" data-copy-link><Icon name="link" size={15} /> <span data-copy-text>Copiar enlace</span></button>
+  <a class="chip" href={`https://x.com/intent/post?text=${enc(title)}&url=${enc(url)}`} target="_blank" rel="noopener">X</a>
+  <a class="chip" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noopener">LinkedIn</a>
+  <a class="chip" href={`https://wa.me/?text=${enc(title + ' ' + url)}`} target="_blank" rel="noopener">WhatsApp</a>
+  <button type="button" class="chip" data-copy-link><Icon name="link" size={15} /> <span data-copy-text>Copiar enlace</span></button>
 </div>
 
 <style>
   .share {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
-    margin: 2.5rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+    margin: var(--space-7) 0 var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line);
   }
   .share-label {
-    display: inline-flex; align-items: center; gap: .35rem; margin-right: .3rem;
-    font-family: var(--font-display); font-size: .78rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: .35rem; margin-right: var(--space-1);
+    font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700;
     letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
   }
-  .share a, .share button {
-    display: inline-flex; align-items: center; gap: .35rem;
-    padding: .3rem .85rem; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--surface); color: var(--ink-soft); cursor: pointer; text-decoration: none;
-    font-family: var(--font-display); font-size: .85rem; font-weight: 500;
-    transition: border-color .15s, color .15s;
-  }
-  .share a:hover, .share button:hover { border-color: var(--brand); color: var(--brand); }
 </style>
 
 <script>

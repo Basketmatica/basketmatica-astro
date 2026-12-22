@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IntervalChart, { type IntervalRow } from '../components/IntervalChart.astro';
 import Icon from '../components/Icon.astro';
+import Cover from '../components/Cover.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { getArticles } from '../lib/articles';
 import { postPath } from '../lib/urls';
 import { NEWSLETTER_URL } from '../consts';
@@ -36,7 +39,10 @@ const articles = await getArticles();
 const repos = REPOS.map((r) => {
   const a = articles.find((x) => x.id === r.article);
   if (!a) throw new Error(`datos.astro: no existe el artículo «${r.article}»`);
-  return { ...r, url: `https://github.com/Basketmatica/${r.repo}`, title: a.data.title, href: postPath(a) };
+  return {
+    ...r, url: `https://github.com/Basketmatica/${r.repo}`, title: a.data.title, href: postPath(a),
+    image: a.data.heroImage, category: a.data.category,
+  };
 });
 
 // --- Descargas: ficheros de public/files (el tamaño se calcula en el build) ---
@@ -50,17 +56,17 @@ const downloads = [
   { file: 'aldama-report-nba.pdf', label: 'Informe de ejemplo: Santi Aldama (NBA)', kind: 'PDF' },
 ].map((d) => ({ ...d, size: size(d.file) }));
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout wide title={title} description={description}>
   <article class="datos">
-    <p class="eyebrow">Transparencia</p>
-    <h1>{title}</h1>
-    <p class="intro">
-      Todo lo que se cuenta en Basketmática se puede comprobar. Aquí está el código de cada análisis,
-      los ficheros descargables y un gráfico con datos reales de la ACB.
-    </p>
+    <PageHeader title={title} eyebrow="Transparencia">
+      <p>
+        Todo lo que se cuenta en Basketmática se puede comprobar. Aquí está el código de cada análisis,
+        los ficheros descargables y un gráfico con datos reales de la ACB.
+      </p>
+    </PageHeader>
 
-    <section>
-      <h2>¿Suerte o habilidad? La ACB 2025-26</h2>
+    <section aria-labelledby="h-chart" class="chart">
+      <SectionHeader id="h-chart" title="¿Suerte o habilidad? La ACB 2025-26" />
       <p>
         Cada equipo ganó más o menos partidos de los que sus puntos anotados y recibidos merecían. Ninguno
         sale de su banda del azar. Es el resultado central del artículo
@@ -73,23 +79,26 @@ const downloads = [
       </p>
     </section>
 
-    <section>
-      <h2>Repositorios abiertos</h2>
+    <section aria-labelledby="h-repos">
+      <SectionHeader id="h-repos" title="Repositorios abiertos" />
       <p>Cada estudio tiene su repositorio en GitHub con los datos y el código para reproducirlo.</p>
       <ul class="repo-list">
         {repos.map((r) => (
           <li>
-            <a class="repo-link" href={r.url} target="_blank" rel="noopener">
-              <Icon name="code" size={18} /> {r.repo}
+            <a href={r.href} aria-hidden="true" tabindex="-1">
+              <Cover slug={r.article} image={r.image} category={r.category} alt="" sizes="(max-width: 620px) 100vw, 320px" />
             </a>
             <a class="repo-article" href={r.href}>{r.title}</a>
+            <a class="repo-link" href={r.url} target="_blank" rel="noopener">
+              <Icon name="code" size={16} /> {r.repo}
+            </a>
           </li>
         ))}
       </ul>
     </section>
 
-    <section>
-      <h2>Descargas</h2>
+    <section aria-labelledby="h-downloads">
+      <SectionHeader id="h-downloads" title="Descargas" />
       <ul class="dl-list">
         {downloads.map((d) => (
           <li>
@@ -105,23 +114,30 @@ const downloads = [
 </BaseLayout>
 
 <style>
-  .datos { padding-block: 1.5rem 3rem; }
-  .datos section { margin-top: 2.5rem; }
-  .note-line { color: var(--ink-soft); font-size: .93rem; }
+  .datos section + section { margin-top: var(--space-8); }
+  .chart > :not(:first-child) { max-width: var(--max); }
+  .note-line { color: var(--ink-soft); font-size: var(--fs-sm); }
   .note-line :global(.icon) { margin-right: .35rem; }
-  .repo-list, .dl-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .7rem; }
-  .repo-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .3rem 1.5rem; align-items: baseline; }
-  .dl-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
-  .repo-list li, .dl-list li {
-    padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+
+  .repo-list { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .repo-list :global(.cover) { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  .repo-article {
+    display: block; margin: var(--space-3) 0 var(--space-2); font-family: var(--font-display); font-weight: 600;
+    font-size: var(--fs-base); line-height: 1.35; color: var(--brand); text-decoration: none;
   }
-  .repo-link, .dl-list a {
-    display: inline-flex; align-items: center; gap: .5rem;
-    font-family: var(--font-mono); font-size: .9rem; font-weight: 500; text-decoration: none;
+  .repo-article:hover { color: var(--accent-600); }
+  .repo-link {
+    display: inline-flex; align-items: center; gap: .4rem; overflow-wrap: anywhere;
+    font-family: var(--font-mono); font-size: var(--fs-xs); text-decoration: none;
   }
-  .dl-list a { font-family: var(--font-display); font-size: .98rem; }
   .repo-link:hover, .dl-list a:hover { text-decoration: underline; }
-  .repo-article { font-size: .9rem; color: var(--ink-soft); }
-  @media (max-width: 620px) { .repo-list li { grid-template-columns: 1fr; } }
-  .dl-meta { font-family: var(--font-mono); font-size: .8rem; color: var(--ink-soft); }
+
+  .dl-list { list-style: none; padding: 0; margin: 0; }
+  .dl-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; padding-block: var(--space-3); }
+  .dl-list li + li { border-top: 1px solid var(--line); }
+  .dl-list a { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-size: var(--fs-base); font-weight: 500; text-decoration: none; }
+  .dl-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-soft); }
+
+  @media (max-width: 860px) { .repo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .repo-list { grid-template-columns: minmax(0, 1fr); } }
 </style>

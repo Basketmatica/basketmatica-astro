@@ -10,6 +10,8 @@ const CATEGORY_SLUGS: Record<string, string> = {
   'Jugadores': 'jugadores',
 };
 
+export const CATEGORY_NAMES = Object.keys(CATEGORY_SLUGS);
+
 export function categorySlug(name: string): string {
   return CATEGORY_SLUGS[name] ?? name.toLowerCase();
 }

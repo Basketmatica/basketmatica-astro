@@ -8,10 +8,11 @@ interface Props {
 }
 const { current } = Astro.props;
 ---
-<nav class="cat-filters" aria-label="Filtrar por categoría">
-  <a href="/articulos/" aria-current={current ? undefined : 'page'}>Todos</a>
+<nav class="chips cat-filters" aria-label="Filtrar por categoría">
+  <a class="chip" href="/articulos/" aria-current={current ? undefined : 'page'}>Todos</a>
   {CATEGORIES.map((cat) => (
     <a
+      class="chip"
       href={`/articulos/${categorySlug(cat)}/`}
       aria-current={cat === current ? 'page' : undefined}
     >{cat}</a>
@@ -19,29 +20,5 @@ const { current } = Astro.props;
 </nav>
 
 <style>
-  .cat-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: 1.2rem;
-  }
-  .cat-filters a {
-    display: inline-block;
-    padding: .3rem .85rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-size: .85rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-    text-decoration: none;
-    background: var(--surface);
-    transition: border-color .15s, color .15s;
-  }
-  .cat-filters a:hover,
-  .cat-filters a[aria-current="page"] {
-    border-color: var(--brand);
-    color: var(--brand);
-    background: var(--bg);
-  }
+  .cat-filters { margin-top: var(--space-5); }
 </style>

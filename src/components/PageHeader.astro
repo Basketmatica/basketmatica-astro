@@ -1,0 +1,39 @@
+---
+// Cabecera de las páginas tipo portada: rótulo, título, entradilla y, si la hay, su portada al lado.
+import Cover from './Cover.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  /** Slug de una portada de src/covers. En móvil no se muestra, para no empujar el contenido. */
+  cover?: string;
+}
+const { title, eyebrow, cover } = Astro.props;
+---
+<header class:list={['page-header', { 'page-header--cover': cover }]}>
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <div class="page-intro"><slot /></div>
+  </div>
+  {cover && (
+    <div class="page-cover">
+      <Cover slug={cover} alt="" sizes="(max-width: 1080px) 45vw, 480px" eager />
+    </div>
+  )}
+</header>
+
+<style>
+  .page-header { padding-block: var(--space-7) var(--space-6); }
+  .page-header--cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(30rem, 44%)); gap: var(--space-7); align-items: center; }
+  h1 { margin: 0; }
+  .page-intro { color: var(--ink-soft); }
+  .page-intro :global(p) { max-width: 36rem; margin: var(--space-4) 0 0; }
+  .page-intro :global(.actions) { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .page-cover :global(.cover) { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  @media (max-width: 720px) {
+    .page-header { padding-block: var(--space-6) var(--space-5); }
+    .page-header--cover { grid-template-columns: minmax(0, 1fr); }
+    .page-cover { display: none; }
+  }
+</style>
