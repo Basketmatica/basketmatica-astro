@@ -7,7 +7,7 @@ heroAlt: "Balón de baloncesto rodeado de gráficos y métricas como eFG %, TS %
 
 ¡Bienvenido al Glosario de Basketball Analytics! Este recurso está diseñado para ayudarte a descubrir y entender las métricas y conceptos clave que están transformando el análisis del baloncesto moderno. Aquí encontrarás definiciones claras y ejemplos prácticos de las estadísticas avanzadas más utilizadas por analistas, entrenadores y aficionados de todo el mundo.
 
-Este glosario se actualiza regularmente con nuevos términos que vamos explorando en nuestros hilos de X y artículos. Puedes acceder a mi cuenta de X pulsando [aquí](https://x.com/basketmatica). Ya seas un principiante en el análisis de datos aplicado al baloncesto, un experto buscando afinar tus conocimientos o simplemente un amante de este deporte, este glosario es tu punto de referencia. ¡Espero que encuentres esta herramienta útil y educativa! Te dejo un índice aquí arriba para que encuentres el término que estás buscando fácilmente.
+Este glosario se actualiza regularmente con nuevos términos que vamos explorando en nuestros hilos de X y artículos. Puedes acceder a mi cuenta de X pulsando [aquí](https://x.com/basketmatica). Ya seas un principiante en el análisis de datos aplicado al baloncesto, un experto buscando afinar tus conocimientos o simplemente un amante de este deporte, este glosario es tu punto de referencia. ¡Espero que encuentres esta herramienta útil y educativa! Te dejo un índice con buscador para que encuentres el término que estás buscando fácilmente.
 
 ### Notación de las fórmulas
 
