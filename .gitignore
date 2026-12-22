@@ -11,3 +11,6 @@ npm-debug.log*
 .env.production
 # macOS
 .DS_Store
+# auditoría periódica (documento y herramientas locales)
+/docs/auditoria.md
+/docs/auditoria/
