@@ -11,7 +11,7 @@ Aquí no hay opiniones de barra. Hay código, modelos y estadística avanzada ap
  
 ## Quién soy
  
-Soy Yago, mallorquín e ingeniero de IA por la Universidad Carlos III de Madrid. Desde 2024 aplico lo que sé de programación y machine learning a lo que más me importa: entender mejor el baloncesto.
+Soy Yago, mallorquín e ingeniero informático por la Universidad Carlos III de Madrid. Desde 2024 aplico lo que sé de programación y machine learning a lo que más me importa: entender mejor el baloncesto.
  
 Construyo mis propios datasets a partir de las estadísticas públicas de cada competición y ajusto las métricas y los modelos al baloncesto europeo, donde los datos avanzados escasean. Cada análisis cita sus fuentes.
  
