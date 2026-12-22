@@ -29,7 +29,7 @@ const services: { icon: IconName; title: string; desc: string }[] = [
 const articles = await getArticles();
 const work = [
   { icon: 'ball' as IconName, title: 'Generador de Reportes ACB', text: 'Scouting report en PDF para cualquier jugador de la Liga Endesa: datos de acb.com y redacción asistida por IA bajo reglas.', href: '/herramientas/generador-reportes-acb/', cta: 'Probar la herramienta' },
-  { icon: 'clipboardcheck' as IconName, title: 'Informe de ejemplo', text: 'Así queda un informe real, el de Facundo Campazzo: perfil, ratios, avanzadas oficiales, trayectoria y récords.', href: '/files/campazzo-report-acb-1.pdf', cta: 'Descargar el PDF', download: true },
+  { icon: 'clipboardcheck' as IconName, title: 'Informe de ejemplo', text: 'Así queda un informe real, el de Facundo Campazzo: percentiles frente a la liga, lectura de scouting, perfil de tiro, trayectoria y perfiles parecidos.', href: '/files/campazzo-report-acb-2.pdf', cta: 'Descargar el PDF', download: true },
   { icon: 'chart' as IconName, title: 'Expectativa pitagórica en la ACB', text: 'Ocho temporadas, un exponente propio para la liga y 99 pares de temporadas para separar suerte de habilidad.', href: postPath(articles.find((a) => a.id === 'expectativa-pitagorica-acb')!), cta: 'Leer el análisis' },
 ];
 

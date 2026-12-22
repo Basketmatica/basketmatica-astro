@@ -96,8 +96,8 @@ const EMBED_URL = `${appUrl}/?embed=true&embed_options=light_theme&embed_options
     display: block;
     width: 100%;
     /* Alto fijo: un iframe cross-origin no puede auto-ajustarse.
-       540px cubre formulario + estado + botón de descarga sin scroll interno. */
-    height: 540px;
+       720px cubre formulario + estado + botón de descarga sin scroll interno. */
+    height: 720px;
     border: none;
     color-scheme: light;   /* evita que el modo oscuro del SO invierta la app */
   }
@@ -112,7 +112,7 @@ const EMBED_URL = `${appUrl}/?embed=true&embed_options=light_theme&embed_options
   }
 
   @media (max-width: 560px) {
-    .app-embed iframe { height: 600px; }
+    .app-embed iframe { height: 800px; }
   }
 
   .example-report { font-size: .93rem; text-align: center; margin-top: -.5rem; }

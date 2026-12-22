@@ -14,33 +14,39 @@ const APP_URL = 'https://basketmatica-reportgeneratornba.streamlit.app';
   appUrl={APP_URL}
   heroImg={heroImg}
   heroAlt="Generador de Reportes NBA"
-  exampleReport={{ href: '/files/pau-gasol-report-1.pdf', label: 'Descarga el ejemplo real de Pau Gasol' }}
+  exampleReport={{ href: '/files/aldama-report-nba.pdf', label: 'Descarga el ejemplo real de Santi Aldama' }}
 >
   <p>
     <strong>Generador de Reportes NBA</strong>: una herramienta gratuita para analistas, entrenadores y
     aficionados. Introduce el nombre de cualquier jugador de la NBA, activo o histórico, y obtendrás un
-    informe detallado en PDF con:
+    informe de scouting de dos páginas en PDF con:
   </p>
   <ul>
-    <li><strong>Datos básicos y perfil del jugador.</strong></li>
-    <li><strong>Estadísticas actuales e históricas:</strong> métricas simples y compuestas.</li>
-    <li><strong>Promedios per-36 minutos</strong> para comparar jugadores con minutajes distintos.</li>
-    <li><strong>Análisis FODA</strong> (Fortalezas, Oportunidades, Debilidades y Amenazas) respaldado por métricas avanzadas.</li>
-    <li><strong>Comparación</strong> con jugadores de perfil y trayectorias similares.</li>
+    <li><strong>Percentiles frente a la liga</strong> en anotación, creación, rebote y defensa.</li>
+    <li><strong>Lectura de scouting:</strong> resumen, fortalezas, debilidades, qué vigilar y rol.</li>
+    <li><strong>Perfil de tiro y evolución</strong> del TS% y los puntos temporada a temporada.</li>
+    <li><strong>Trayectoria</strong> con el equipo de cada año.</li>
+    <li><strong>Perfiles parecidos</strong> entre los jugadores de esa temporada, calculados y no elegidos por la IA.</li>
   </ul>
+  <p>
+    Es gratis: 3 informes nuevos al día sin registro y 10 si estás suscrito a la
+    <a href="https://basketmatica.beehiiv.com" target="_blank" rel="noopener">newsletter</a>. Volver a
+    descargar uno ya generado no cuenta. El correo solo se usa para comprobar la suscripción.
+  </p>
 
   <div class="tips" slot="tips">
     <p class="tips-title">Consejos de uso</p>
     <ul>
       <li>Escribe el nombre completo del jugador: <em>LeBron James</em>, <em>Nikola Jokić</em>, <em>Marc Gasol</em>.</li>
-      <li>Nombres con caracteres especiales (<em>Luka Dončić</em>, <em>Dražen Petrović</em>) deben incluirlos.</li>
+      <li>Las tildes no son necesarias.</li>
+      <li>En jugadores retirados hace muchos años puede faltar parte de la información.</li>
       <li>Si la herramienta llevaba días sin usarse, el primer arranque puede tardar unos segundos.</li>
     </ul>
   </div>
 
   <p class="note" slot="note">
-    <strong>Nota sobre la IA:</strong> las tablas del informe se construyen directamente a partir de los datos
-    (balldontlie y ESPN); el modelo de IA solo redacta el texto analítico a partir de esos mismos datos, sin
-    intervenir en las cifras.
+    <strong>Nota sobre la IA:</strong> las cifras salen de balldontlie y ESPN, y los percentiles y parecidos se
+    calculan con código. El modelo de IA solo redacta el texto; las frases con números que no están en los
+    datos se descartan.
   </p>
 </ToolLayout>

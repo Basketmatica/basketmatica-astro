@@ -46,8 +46,8 @@ const size = (f: string) => {
 };
 const downloads = [
   { file: 'final-project-nba-2.xlsx', label: 'Dashboard de Excel con estadísticas de la NBA (1950-2017)', kind: 'XLSX' },
-  { file: 'campazzo-report-acb-1.pdf', label: 'Informe de ejemplo: Facundo Campazzo (ACB)', kind: 'PDF' },
-  { file: 'pau-gasol-report-1.pdf', label: 'Informe de ejemplo: Pau Gasol (NBA)', kind: 'PDF' },
+  { file: 'campazzo-report-acb-2.pdf', label: 'Informe de ejemplo: Facundo Campazzo (ACB)', kind: 'PDF' },
+  { file: 'aldama-report-nba.pdf', label: 'Informe de ejemplo: Santi Aldama (NBA)', kind: 'PDF' },
 ].map((d) => ({ ...d, size: size(d.file) }));
 ---
 <BaseLayout title={title} description={description}>
