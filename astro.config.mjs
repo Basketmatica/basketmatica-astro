@@ -38,6 +38,9 @@ export default defineConfig({
     '/newsletter/': 'https://basketmatica.beehiiv.com',
   },
   trailingSlash: 'always',
+  // Astro 7 usa 'jsx' por defecto, que borra el espacio cuando entre un texto y un enlace solo hay
+  // un salto de línea. Con true se conserva, como hasta Astro 6.
+  compressHTML: true,
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: { theme: 'github-light', wrap: true },
