@@ -1,11 +1,13 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
+import { NEWSLETTER_URL } from '../../consts';
 
 const title = 'Generador de Reportes NBA';
 const description =
   'Herramienta gratuita: introduce el nombre de un jugador de la NBA y obtén un scouting report en PDF con datos avanzados y análisis de IA.';
 
 const APP_URL = 'https://basketmatica-reportgeneratornba.streamlit.app';
+const newsletterUrl = `${NEWSLETTER_URL}/?utm_source=web&utm_campaign=generador-nba`;
 ---
 <ToolLayout
   title={title}
@@ -28,7 +30,7 @@ const APP_URL = 'https://basketmatica-reportgeneratornba.streamlit.app';
   </ul>
   <p>
     Es gratis: 3 informes nuevos al día sin registro y 10 si estás suscrito a la
-    <a href="https://basketmatica.beehiiv.com" target="_blank" rel="noopener">newsletter</a>. Volver a
+    <a href={newsletterUrl} target="_blank" rel="noopener">newsletter</a>. Volver a
     descargar uno ya generado no cuenta. El correo solo se usa para comprobar la suscripción.
   </p>
 
