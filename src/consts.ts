@@ -16,5 +16,7 @@ export const GOATCOUNTER_CODE = 'basketmatica';
 export const SOCIAL = {
   x: 'https://x.com/basketmatica',
   threads: 'https://www.threads.net/@basketmatica',
+  instagram: 'https://www.instagram.com/basketmatica/',
+  tiktok: 'https://www.tiktok.com/@basketmatica',
   linkedin: 'https://www.linkedin.com/in/yago-riudavets-garc%C3%ADa-9b7b7b237/',
 } as const;
