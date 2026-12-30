@@ -34,6 +34,20 @@ Todas las fórmulas usan las mismas siglas, las habituales en Basketball Referen
 
 Sobre el multiplicador de los tiros libres: en la fórmula de POS se usa 0,4 y en TS%, TOV% y USG% se usa 0,44. Son dos aproximaciones distintas de cuántos tiros libres cierran una posesión (0,44 es el valor calibrado que usan Basketball Reference y NBA.com para las métricas de jugador; el 0,4 de POS tiene su [hilo explicativo](https://x.com/basketmatica/status/1948051932029001903)).
 
+#### 2 Point Percentage (2P%)
+
+**Definición:** Porcentaje de tiros de 2 puntos que convierte un jugador o equipo.
+
+**Fórmula:**
+
+$$
+\mathrm{2P\%} = 100 \times \frac{\FGM - \threePM}{\twoPA}
+$$
+
+**Es útil para:** Medir el acierto dentro de la línea de tres sin mezclarlo con el triple. En la ACB hacen falta unos 65 tiros de 2 para que diga más del jugador que del azar.
+
+[**Ampliación/Aplicación**](/2026/12/30/estabilizacion-metricas-acb/)
+
 #### 2 Point Rate (2PR)
 
 **Definición:** Mide la proporción de tiros de 2 puntos respecto al total de tiros de campo intentados por un jugador o equipo.
@@ -48,9 +62,23 @@ $$
 
 [**Ampliación/Aplicación**](/2024/06/13/como-se-corono-lebron-james-como-maximo-anotador-de-la-historia/#:~:text=Ratios%3A,de%2010%20temporadas\).)
 
+#### 3 Point Percentage (3P%)
+
+**Definición:** Porcentaje de triples que convierte un jugador o equipo.
+
+**Fórmula:**
+
+$$
+\mathrm{3P\%} = 100 \times \frac{\threePM}{\threePA}
+$$
+
+**Es útil para:** Medir el acierto desde la línea de tres. Es de las métricas más ruidosas: en la ACB hacen falta unos 206 triples para que pesen más las diferencias entre jugadores que el azar.
+
+[**Ampliación/Aplicación**](/2026/12/30/estabilizacion-metricas-acb/)
+
 #### 3 Point Rate (3PR)
 
-**Definición:** Mide la proporción de tiros de 3 puntos respecto al total de tiros de campo intentados por un jugador o equipo.
+**Definición:** Mide la proporción de tiros de 3 puntos respecto al total de tiros de campo intentados por un jugador o equipo. También se escribe 3PAr (*3-Point Attempt Rate*).
 
 **Fórmula:**
 
@@ -310,6 +338,26 @@ $$
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1934224789121499286)
 
+#### Fiabilidad y umbral de muestra
+
+**Definición:** Parte de las diferencias que se ven entre jugadores en una métrica que corresponde a diferencias reales y no al azar. Va de 0 a 1 y crece con la muestra. El umbral (M) es la muestra con la que llega a 0,5: tanta señal como ruido.
+
+**Fórmula:**
+
+$$
+\text{Fiabilidad}(n) = \frac{n}{n + M}
+$$
+
+$$
+\text{Dato corregido} = \frac{n \cdot \text{dato} + M \cdot \text{media}}{n + M}
+$$
+
+donde $n$ es la muestra del jugador (tiros, usos o minutos), $M$ el umbral de la métrica y «media», la de la liga.
+
+**Es útil para:** Saber si un dato ya dice algo del jugador. Por debajo de 0,5, la media de la liga suele predecir mejor que el propio dato. En la ACB, con diez temporadas, el umbral es de 28 minutos en el AST%, 81 usos en el TOV%, 162 posesiones de tiro en el TS% y 206 triples en el 3P%. Cambia de una liga a otra y al comparar solo a jugadores del mismo puesto.
+
+[**Ampliación/Aplicación**](/2026/12/30/estabilizacion-metricas-acb/)
+
 #### Forma
 
 **Definición:** Nivel reciente de un equipo, medido como su Net Rating medio en una ventana móvil de las últimas jornadas (en Basketmática, cinco) y comparado con el de toda la temporada.
@@ -333,6 +381,20 @@ donde $\mathrm{NetRtg}_k$ es el Net Rating del equipo en la jornada $k$ y $n$, l
 **Es útil para:** Analizar las áreas críticas que determinan el éxito de un equipo en un partido.
 
 [**Ampliación/Aplicación**](https://x.com/basketmatica/status/1809359535561216002)
+
+#### Free Throw Percentage (TL%)
+
+**Definición:** Porcentaje de tiros libres convertidos. En las fuentes en inglés aparece como FT%.
+
+**Fórmula:**
+
+$$
+\mathrm{TL\%} = 100 \times \frac{\FTM}{\FTA}
+$$
+
+**Es útil para:** Medir el acierto desde la línea de tiros libres. Se estabiliza pronto: en la ACB bastan unos 22 intentos.
+
+[**Ampliación/Aplicación**](/2026/12/30/estabilizacion-metricas-acb/)
 
 #### Free Throw Rate (FTR)
 

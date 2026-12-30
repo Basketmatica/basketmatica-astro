@@ -5,6 +5,7 @@ import { CATEGORY_NAMES, categorySlug } from '../lib/urls';
 import { clustering } from './clustering';
 import { draft } from './draft';
 import { spreadsheet } from './excel';
+import { reliability } from './fiabilidad';
 import { hezonja } from './hezonja';
 import { olympics } from './jjoo';
 import type { Cover, Theme } from './kit';
@@ -29,6 +30,7 @@ export const covers: Record<string, Cover | undefined> = {
   'cuanto-importa-anotar-primero-la-teoria-del-69-y-otras-claves-en-el-baloncesto-europeo': first69,
   'detras-de-los-jjoo-datos-e-historias-del-baloncesto-olimpico': olympics,
   'en-busca-de-la-fabrica-de-talento-analisis-de-los-picks-del-draft-de-distintas-universidades-de-la-ncaa': draft,
+  'estabilizacion-metricas-acb': reliability,
   'expectativa-pitagorica-acb': pythagorean,
   'hezonja-mvp-2025-26': hezonja,
   'rapm-acb': rapm,
